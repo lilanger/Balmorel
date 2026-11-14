@@ -43,3 +43,10 @@ gamslice.txt
 /archive_scenarios/
 # rsync partial transfers
 .rsync-partial/
+# HPC job scripts, glossary and decision records: kept locally only
+/job.sh
+/job_op.sh
+/submit.sh
+/submit_op.sh
+/GLOSSARY.md
+/docs/
