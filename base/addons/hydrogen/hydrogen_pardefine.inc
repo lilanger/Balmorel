@@ -1,3 +1,7 @@
+* Folders for exchanging results between runs (export_results / import_results): reads from %simexdir%,
+* writes to %simexexportdir%. Set them in the scenario's balopt.opt (keep the trailing slash).
+$if not set simexdir       $setglobal simexdir ../../simex/
+$if not set simexexportdir $setglobal simexexportdir ../../simex/
 PARAMETER HYDROGEN_DH2(YYY,CCCRRRAAA)  'Yearly demand for hydrogen from the transport sector'   %semislash%
 $if     EXIST '../data/HYDROGEN_DH2.inc' $INCLUDE         '../data/HYDROGEN_DH2.inc';
 $if not EXIST '../data/HYDROGEN_DH2.inc' $INCLUDE '../../base/data/HYDROGEN_DH2.inc';
@@ -10,7 +14,7 @@ $if not EXIST '../data/HYDROGEN_DH2_VAR_T.inc' $INCLUDE '../../base/data/HYDROGE
 
 PARAMETER HYDROGEN_STOVOL_START(Y,AAA,G,SSS)    'Start level of hydrogen storage';
 * Include start filling level of hydrogen storage obtained from yearly simulation
-$ifi %bb3%==yes execute_load '../../simex/HYDROGEN_STOVOL_START.gdx', HYDROGEN_STOVOL_START;
+$ifi %bb3%==yes execute_load '%simexdir%HYDROGEN_STOVOL_START.gdx', HYDROGEN_STOVOL_START;
 
 $onmulti
 $if     EXIST '../data/HYDROGEN_AGKN.inc' $INCLUDE         '../data/HYDROGEN_AGKN.inc';

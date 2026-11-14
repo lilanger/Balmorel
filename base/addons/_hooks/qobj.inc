@@ -36,7 +36,9 @@ $ifi %OPTIFLOW%==yes   $include   "../../base/addons/optiflow/bb4/optiflow_qobj.
 
 
 $ifi %vqdebug%==yes   $setglobal equation qobj
-$ifi %vqdebug%==yes   $include   "../../base/addons/vqdebug/bb4/vqdebug_equations.inc";
+$ifi %vqdebug%==yes $ifi     exist 'vqdebug_equations.inc'  $include  '../data/vqdebug_equations.inc';
+$ifi %vqdebug%==yes $ifi not exist 'vqdebug_equations.inc'  $include  '../../base/addons/vqdebug/bb4/vqdebug_equations.inc';
+
 
 
 $label endoffile

@@ -1,0 +1,11 @@
+* Option file 3 for CPLEX solver for HPC investment runs. For possible options, see the GAMS Solver Manual.
+* To use with CPLEX,  set  '$Setglobal USEOPTIONFILE 3' in balgams.opt (or --USEOPTIONFILE=3 on the command line).
+* Same as cplex.op2 but WITH crossover (default solutiontype), so that a basic (vertex) solution is returned.
+* Used for investment runs, where the investments of one model year are fixed for the next year (Balmorelbb4.sim).
+* "LPmethod  4": Barrier method
+* If memory tight, set the Threads parameter to 1.
+* advind is set to 0 by default since for large problems a better performance has been experienced. If 0, the optimization will not use the previous solution to try to find the next run faster.
+
+LPmethod  4
+advind 0
+predual -1

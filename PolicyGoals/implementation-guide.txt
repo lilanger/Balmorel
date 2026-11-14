@@ -1,0 +1,10 @@
+need to set hooks in base/addons/_hooks:
+balbase4.inc (for each new equation!)
+eqndecdef.inc
+ipardecdef.inc
+isetdecdef.inc
+
+need to switch on addon by setting in model/balopt.opt:
+SETPLAN2 = YES
+
+data/equations defined in scenario data folder.

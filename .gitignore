@@ -29,3 +29,17 @@ base/data/README.md
 *.log~3
 build
 %batfileMERGEWITHBASE%
+
+# --- Balmorel_IA additions ---
+# GAMS licence file: never commit
+gamslice.txt
+# Folders GAMS writes at run time (gamsnext.sh)
+**/model/225*/
+# Results, exported tables and HPC job logs
+/results/
+/results_csv/
+/output/
+# Earlier setups, kept locally only
+/archive_scenarios/
+# rsync partial transfers
+.rsync-partial/

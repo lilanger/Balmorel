@@ -1,13 +1,18 @@
 *Import results Juan Gea Bermúdez 2019.
 
 $ifi %ADDTECHDEV%==yes  GKFX(YYY,AAA,GGG)=0;
-$ifi %ADDTECHDEV%==yes  GKFX(Y,IA,G)=GKACCUMNET(Y,IA,G);
+* Imported capacities below 1E-6 (MW, or MWh for storage) are set to zero:
+* - solver tolerance can leave tiny negative values (e.g. -1E-13 MW) in the exported *ACCUMNET,
+*   which give flow upper bounds below the lower bound 0 ("data errors", SOLVE aborted);
+* - an investment run solved without crossover (solutiontype 2) leaves many tiny positive
+*   capacities, which only add variables to the importing model.
+$ifi %ADDTECHDEV%==yes  GKFX(Y,IA,G)=GKACCUMNET(Y,IA,G)$(GKACCUMNET(Y,IA,G) GE 1E-6);
 $ifi %ADDTRANSDEV%==yes XKFX(YYY,IRRRE,IRRRI)=0;
-$ifi %ADDTRANSDEV%==yes XKFX(Y,IRE,IRI)=XKACCUMNET(Y,IRE,IRI);
+$ifi %ADDTRANSDEV%==yes XKFX(Y,IRE,IRI)=XKACCUMNET(Y,IRE,IRI)$(XKACCUMNET(Y,IRE,IRI) GE 1E-6);
 $ifi %HEATTRANS%==yes $ifi %ADDHEATTRANSDEV%==yes XHKFX(YYY,IAAAE,IAAAI)=0;
-$ifi %HEATTRANS%==yes $ifi %ADDHEATTRANSDEV%==yes XHKFX(Y,IAE,IAI)=XHKACCUMNET(Y,IAE,IAI);
+$ifi %HEATTRANS%==yes $ifi %ADDHEATTRANSDEV%==yes XHKFX(Y,IAE,IAI)=XHKACCUMNET(Y,IAE,IAI)$(XHKACCUMNET(Y,IAE,IAI) GE 1E-6);
 $ifi %ADDH2TRANSDEV%==yes XH2KFX(YYY,IRRRE,IRRRI)=0;
-$ifi %ADDH2TRANSDEV%==yes XH2KFX(Y,IRE,IRI)=XH2KACCUMNET(Y,IRE,IRI);
+$ifi %ADDH2TRANSDEV%==yes XH2KFX(Y,IRE,IRI)=XH2KACCUMNET(Y,IRE,IRI)$(XH2KACCUMNET(Y,IRE,IRI) GE 1E-6);
 $ifi %ADDHSTOVOLTS%==none  HSTOVOLTS(Y,IA,IGHSTOS,S,T)=0;
 $ifi %ADDESTOVOLTS%==none  ESTOVOLTS(Y,IA,IGESTOS,S,T)=0;
 $ifi %ADDHSTOVOLT%==none  HSTOVOLT(Y,IA,IGHSTO,S,T)=0;
