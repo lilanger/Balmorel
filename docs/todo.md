@@ -4,22 +4,28 @@
 
 **Why.** Radial offshore wind follows the DEA catalogue, through Theo's update `ae1251e` (data sheet `21 Offshore Wind AC Fixed`). Hub-connected wind, the hub platform and the hub export cables still use Juan's 2022 data. A cost comparison between the two routes is therefore not like for like. The hub platform is 63–67% cheaper than the catalogue's substation, and the hub turbine side is 8–25% more expensive than the catalogue's. See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md) and [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md).
 
-**Source.** The same as for radial offshore wind: DEA data sheet August 2026, €2020 × 0.944 → €2012. First confirm with Theo which catalogue release and conversion factor he used.
+**Source.** The same catalogue as radial offshore wind: DEA data sheet August 2026, €2020 × 0.944 → €2012. First confirm with Theo which catalogue release and conversion factor he used. Assume DC-connected hubs: data sheet `21 Far shore Wind DC Fixed` (175 km to shore, 40 m sea depth). Radial offshore wind stays on `21 Offshore Wind AC Fixed`.
 
 **Steps:**
 
-- [ ] **Hub-connected wind investment** (`GNR_WT_WIND_OFF_HUB_*`, `GDINVCOST0`): use the catalogue's project development + turbines + foundation + array cables.
-  - 2030 / 2040 / 2050: 1.47 / 1.30 / 1.22 M€2012/MW.
-  - The catalogue assumes 30 m sea depth, so this is the `SD-30M` value. Decide how to derive `SD-20M`: from the catalogue's depth assumptions, or by keeping the 2022 sea-depth premium of about 0.11.
+- [ ] **Hub-connected wind investment** (`GNR_WT_WIND_OFF_HUB_*`, `GDINVCOST0`): use the DC sheet's project development + turbines + foundation + array cables.
+  - 2030 / 2040 / 2050: 1.50 / 1.32 / 1.24 M€2012/MW.
+  - For comparison, the AC sheet gives 1.47 / 1.30 / 1.22.
+  - The DC sheet assumes 40 m sea depth. Decide how to derive `SD-20M` and `SD-30M`: compare the foundation cost of the AC sheet (30 m) and the DC sheet (40 m), or keep the 2022 sea-depth premium of about 0.11.
   - Decide how to derive the distance-class step (the cable to the hub): from the catalogue's array or export cable cost per km, or by keeping the 2022 step of about 0.04 per class.
 - [ ] **Hub-connected wind O&M:**
   - fixed 32.10 / 28.32 / 26.43 k€2012/MW/yr;
   - variable 3.25 / 2.83 / 2.63 €2012/MWh.
 - [ ] **Hub platform** (`GNR_OFF_HUB_2GW`):
-  - use the catalogue's offshore substation: AC 0.54 / 0.50 / 0.45 M€2012/MW, or DC 1.00 / 0.92 / 0.84;
-  - decide AC or DC per hub from its distance to shore;
+  - use the DC sheet's offshore substation: 1.00 / 0.92 / 0.84 M€2012/MW, against 0.18 / 0.16 / 0.16 today;
+  - check whether this includes the onshore converter station or whether that must be added (the sheet's grid data come from DEA's "Energy transport" catalogue);
   - keep the economies-of-scale tables (`OFFSHOREGRID_GINVCOST_ES.inc`, `OFFSHOREGRID_GKN_ES.inc`) consistent with the new base cost.
-- [ ] **Hub export cables** (`XINVCOST_BALTHUB`): rebuild from the catalogue's export cable cost per km (AC: about 4.2 k€2012/MW/km for 2030) times line length. The DC rate for long lines comes from `21 Far shore Wind DC Fixed`. Keep the year factors consistent with the catalogue years.
+- [ ] **Hub export cables** (`XINVCOST_BALTHUB`): rebuild as the DC sheet's export cable cost per km times line length.
+  - DC per-km rate (175 km assumed): about 3.1 / 2.8 / 2.6 k€2012/MW/km for 2030 / 2040 / 2050.
+  - The same rate applies to hub-to-hub lines.
+  - Keep the year factors consistent with the catalogue years.
+- [ ] **Converter losses** (`OFFSHOREGRID_XLOSS.inc`): today the losses grow with distance only (DK_hub_1–DK2 0.2%, DK_hub_1–DK_hub_2 0.3%). For DC, add a fixed loss of about 1% per converter station. The catalogue assumes 2% grid losses in total. Decide whether hub-to-hub links form one DC grid (no extra converters, but DC circuit breakers) or point-to-point links (converters at both ends).
+- [ ] **Capacity steps:** align the hub platform size and the transmission capacity steps (`OFFSHOREGRID_XKN_ES.inc`, `OFFSHOREGRID_XINVCOST_ES.inc`) with standard DC link sizes (2 GW).
 - [ ] **Vintage 2020:** use the same rule as radial offshore wind (vintage 2020 = vintage 2030), or DEA 2025. Make the same choice for both routes.
 - [ ] **Lifetime and unit size:** 30 years; unit size from the catalogue (20 / 30 / 35 MW).
 - [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind, and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
@@ -31,7 +37,11 @@
 
 ## Other wind data questions (from the consistency check)
 
-- [ ] Ask Theo where the onshore `SP199` cost premiums (+13 to +58% over the catalogue) come from. Ask whether onshore costs should be updated to the current data sheet, as offshore costs were in `ae1251e`.
+- [ ] Ask Juan and Theo where the onshore turbine-type premiums come from.
+  - They date from Juan's onshore data of November 2020 (`20d0b65`, e.g. `SP198-HH150` +53% over `SP277-HH100`), and Theo kept them in August 2025 (`6c0ddf0`).
+  - The catalogue has no costs by specific power or hub height.
+  - The cost of the new `SP199-HH100` has no visible source.
+  - Also ask whether onshore costs should be updated to the current data sheet, as offshore costs were in `ae1251e`.
 - [ ] Onshore vintage 2020 costs the same for all three turbine types, although they differ by up to 53% from 2030. Check whether this is intended. It matters only for simulation years 2020–2029.
 - [ ] Find the source of the higher O&M for existing turbines (onshore +53%, offshore +15% against the catalogue).
 - [ ] Radial `RG1` unit size is fixed at 15 MW, while `RG2–3` grow to 30 MW. Check whether this matters anywhere (unit commitment).
