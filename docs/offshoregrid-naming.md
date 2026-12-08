@@ -92,6 +92,24 @@ The model runs in €2012 (`OFFSHOREGRID_XINVCOST.inc` states its unit). The pap
 
 Hub-connected wind costs in the model come from the April 2022 revision. They are 0.17–0.34 M€2016/MW below every paper. The commit-by-commit values are in the `gdata_history` tab of the cost comparison workbook.
 
+**The Energy 2026 paper ran on 2022 data, although its cost table shows February 2021 values.** Its Table 1 matches `0574846` (Feb 2021) exactly: hub-connected wind at 20 m, close to hub, 2.1165 M€2016/MW × 0.98 = 2.074 M€2012/MW. But the paper's runs cannot have used that data version:
+
+- `0574846` and every later version up to `778f98d` (Jan 2022) contain only the 16 North Sea hubs. The 18 Baltic hubs, with 2 + 4 GW potentials, first appear in `aff797b` (4 Feb 2022, "Improving VRE data, baltics and hubs").
+- The paper models 18 Baltic hubs of 2 / 4 / 6 GW (its Fig. 1a and section 2), so its runs used `aff797b` or later.
+- No version with Baltic hubs carries the Table 1 costs:
+
+  | Data version | Hub-connected wind RG1, 20 m, vintage 2020 (M€2012/MW) |
+  |---|---|
+  | `aff797b` to `30c862d` (Feb 2022) | 2.015 |
+  | `6651489` (Mar 2022) | 1.900 |
+  | `d246ab9` (Mar 2022) | 1.496 |
+  | `a29f2f9` (Apr 2022) | 1.942 |
+  | `7684909` / `ebe4d2c` (Apr 2022) and later | 1.893 |
+
+- The `master` state at submission ([`f7b98eb`](https://github.com/balmorelcommunity/Balmorel_data/tree/f7b98ebb95a924b9489501f4e49c686216878b1a), Nov 2024, matching the paper's citation "Balmorel data. 2024") and Poly's `db4af3a` both carry the final April 2022 hub data ([`ebe4d2c`](https://github.com/balmorelcommunity/Balmorel_data/tree/ebe4d2ca7a771b8f026ae3d0d3de1eebb7914297)).
+
+So the paper's Table 1 was most likely carried over from the earlier papers (whose rows match Feb/Apr 2021), while the runs most likely used the April 2022 costs. Only the input files of the runs can prove which 2022 version: the input GDX or data folder, from the authors.
+
 ## 6. Open questions
 
 - What `6-GW` stands for, and why every Baltic hub region uses it for `RG2`.

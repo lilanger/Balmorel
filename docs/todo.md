@@ -18,15 +18,26 @@
   - variable 3.25 / 2.83 / 2.63 €2012/MWh.
 - [ ] **Hub platform** (`GNR_OFF_HUB_2GW`):
   - use the DC sheet's offshore substation: 1.00 / 0.92 / 0.84 M€2012/MW, against 0.18 / 0.16 / 0.16 today;
-  - check whether this includes the onshore converter station or whether that must be added (the sheet's grid data come from DEA's "Energy transport" catalogue);
+  - this **includes the onshore converter station**. The offshore wind DC sheet's substation equals the Energy Transport catalogue's (version 0008, Table 7, €2020/MW, from Netzentwicklungsplan 2023) DC offshore substation with converter and platform plus the DC onshore substation with converter: 0.75 + 0.32 = 1.07 against 1.059 (2025–2030), and 0.72 + 0.30 = 1.02 against 1.01 (2035);
+  - so do not add an onshore converter on top. If the platform and the converters are split in the model, use the Energy Transport catalogue's two parts;
+  - the Energy Transport catalogue notes that Balmorel's 2022 DC substation plus platform (0.23 + 0.45 M€/MW) agrees with Netzentwicklungsplan 2023 (0.63). That combination is not what the Balthub hub platform uses (0.18);
   - keep the economies-of-scale tables (`OFFSHOREGRID_GINVCOST_ES.inc`, `OFFSHOREGRID_GKN_ES.inc`) consistent with the new base cost.
 - [ ] **Hub export cables** (`XINVCOST_BALTHUB`): rebuild as the DC sheet's export cable cost per km times line length.
   - DC per-km rate (175 km assumed): about 3.1 / 2.8 / 2.6 k€2012/MW/km for 2030 / 2040 / 2050.
+  - This matches the Energy Transport catalogue's DC offshore cable forecast (Table 5: 3.22 k€2020/km/MW in 2030, against 0.574 / 175 = 3.28 from the wind sheet). Its AC offshore cable is 4.51.
   - The same rate applies to hub-to-hub lines.
   - Keep the year factors consistent with the catalogue years.
 - [ ] **Converter losses** (`OFFSHOREGRID_XLOSS.inc`): today the losses grow with distance only (DK_hub_1–DK2 0.2%, DK_hub_1–DK_hub_2 0.3%). For DC, add a fixed loss of about 1% per converter station. The catalogue assumes 2% grid losses in total. Decide whether hub-to-hub links form one DC grid (no extra converters, but DC circuit breakers) or point-to-point links (converters at both ends).
 - [ ] **Capacity steps:** align the hub platform size and the transmission capacity steps (`OFFSHOREGRID_XKN_ES.inc`, `OFFSHOREGRID_XINVCOST_ES.inc`) with standard DC link sizes (2 GW).
 - [ ] **Annuities for grid parts:** today radial offshore wind annualises its substation and export cable over 30 years (0.0578), while the hub platform and export cables use 40 years (0.0505). Use the same lifetime for grid parts on both routes, or document why not.
+  - **Where the 40 years come from:**
+    - The export cables use the model-wide transmission default `LIFETIME_X=40` (`LIFETIME_X.inc`, added by tilseb in Feb 2019 without a source). It applies to all electricity lines through `ANNUITYCX`.
+    - The hub platform has `GDLIFETIME` = 40 since its first appearance (Juan, `f7dc4eb`, Aug 2020), also without a source.
+  - **What the DEA catalogues say:**
+    - The offshore wind sheets give 30 years for the whole wind farm, substation and export cable included.
+    - The current *Technology Data for Energy Transport* (version 0008, chapter 3 updated Feb 2025) gives no lifetime for transmission cables or substations.
+    - Version 0002 (2017) gave 40 years (range 35–50) for electricity cables and stations, from the Swedish network price regulation (Energimarknadsinspektionen). That covers distribution grids, not offshore transmission.
+  - **So:** 40 years has an old regulatory basis for cables and stations in general, but nothing specific to offshore. 30 years follows the offshore wind sheets.
 - [ ] **Vintage 2020:** use the same rule as radial offshore wind (vintage 2020 = vintage 2030), or DEA 2025. Make the same choice for both routes.
 - [ ] **Lifetime and unit size:** 30 years; unit size from the catalogue (20 / 30 / 35 MW).
 - [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind, and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
