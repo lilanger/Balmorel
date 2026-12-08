@@ -13,8 +13,12 @@ Offshore wind turbines connected directly to shore by their own export cable.
 _Avoid_: near-shore wind (when far-offshore radial is also meant), standard offshore wind
 
 **Distance class**:
-The band of distance between turbines and their connection point: the hub for hub-connected wind, the shore for radial offshore wind. Written `RG1`/`RG2`/`RG3` in technology names.
-_Avoid_: step, resource grade, close/far from hub
+The band of distance between hub-connected wind turbines and their hub. Written `RG1`/`RG2`/`RG3` in hub-connected wind names.
+_Avoid_: step, close/far from hub
+
+**Resource grade**:
+A class of offshore wind sites with similar full-load hours. Written `RG1`/`RG2`/`RG3` in radial offshore wind names, where it does not mean distance.
+_Avoid_: distance class (for radial offshore wind)
 
 **Sea depth class**:
 The band of sea depth at the turbine site, which sets foundation cost. Written `SD-20M`/`SD-30M` in technology names.
@@ -23,7 +27,7 @@ _Avoid_: water depth, foundation class
 ## Hubs
 
 **Hub area**:
-An offshore location where hub-connected wind and transmission lines meet, modelled as its own area (e.g. `DK_hub_1_RG1_2020`).
+An offshore location where hub-connected wind and transmission lines meet, modelled as its own region (e.g. `DK_hub_1`).
 _Avoid_: hub (alone), offshore hub, energy island
 
 **Hub platform**:
