@@ -14,4 +14,6 @@ We keep both datasets as they are rather than harmonising them now. The comparis
 
 That brings the radial route to 2.33 (SP316) or 2.13 (SP370) and the hub route to ≈ 1.92–2.02 at 20 m. Hub-connected wind is more expensive than the catalogue on the turbine side and much cheaper on the platform. Any hub advantage in results is therefore driven mainly by the hub platform cost and must be reported as such.
 
-Harmonising means re-basing the hub platform, hub-connected wind and hub export cables on the same catalogue. This is on the [to-do list](../todo.md), and the full comparison is in [wind-technologies-dea-catalogue.md](../wind-technologies-dea-catalogue.md).
+Assuming DC-connected hubs makes the platform gap larger: the catalogue's DC substation (`21 Far shore Wind DC Fixed`, onshore converter included) is 1.00, against the hub platform's 0.18.
+
+Harmonising means re-basing the hub platform, hub-connected wind and hub export cables on the same catalogue, using the DC sheet. This is on the [to-do list](../todo.md), and the full comparison is in [wind-technologies-dea-catalogue.md](../wind-technologies-dea-catalogue.md).

@@ -2,6 +2,12 @@
 
 Balmorel energy system model set up for the Baltic Sea with offshore hubs (Balthub), including the offshore grid add-on that lets offshore wind connect to shore either radially or through offshore hubs.
 
+## Wind turbines
+
+**Turbine type**:
+A turbine design named by its specific power (rated power per swept rotor area) and hub height. Written `SP316-HH155` (316 W/m², 155 m) in technology names.
+_Avoid_: turbine class (that is the IEC wind class), technology class
+
 ## Offshore wind
 
 **Hub-connected wind**:

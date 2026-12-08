@@ -11,20 +11,20 @@ Theo's February 2026 update (`Balmorel_data` `ae1251e`) may have used an earlier
 | Balmorel technology | Defined in | Allowed through | DEA data sheet | What the cost includes | Last cost update |
 |---|---|---|---|---|---|
 | `GNR_WT-SP277-HH100_ONS_RG1–3` | `GDATA_renewable.inc` | `INVDATA_renewable.inc` (47 regions) | `20 Onshore turbines` (one generic turbine: 2030 specific power 303 W/m², hub height 100 m) | Turbine, installation, internal grid, neighbour settlements, land | Aug 2025 (`v20250829`) |
-| `GNR_WT-SP199-HH100_ONS_RG1–3` | same | same | same sheet; the catalogue has no low-specific-power variant | same, plus a premium for the larger rotor (source not documented) | Aug 2025 |
-| `GNR_WT-SP199-HH150_ONS_RG1–3` | same | same | same sheet; the catalogue has no tall-tower variant | same, plus a premium for the larger rotor and taller tower (source not documented) | Aug 2025 |
+| `GNR_WT-SP199-HH100_ONS_RG1–3` | same | same | same sheet; the catalogue has no low-specific-power variant | same, plus a premium for the larger rotor (Swisher et al. 2022, see section 6) | Aug 2025 |
+| `GNR_WT-SP199-HH150_ONS_RG1–3` | same | same | same sheet; the catalogue has no tall-tower variant | same, plus a premium for the larger rotor and taller tower (Swisher et al. 2022, see section 6) | Aug 2025 |
 | `GNR_WT_WIND_ONS_Existing_RG1–3` | same | same | none (existing capacity, O&M only) | O&M only | – |
 | `GNR_WT-SP316-HH155_OFF_bottom_fixed_RG1–3` (radial) | same | `INVDATA_renewable.inc` (38 offshore areas) | `21 Offshore Wind AC Fixed` (60 km to shore, 30 m sea depth) | Catalogue total, including the offshore substation and the export cable | Feb 2026 (`ae1251e`) |
-| `GNR_WT-SP370-HH155_OFF_bottom_fixed_RG1–3` (radial) | same | same | same sheet; the catalogue has one turbine only | same; about 8.5% cheaper than SP316 (specific-power adjustment, source not documented) | Feb 2026 |
+| `GNR_WT-SP370-HH155_OFF_bottom_fixed_RG1–3` (radial) | same | same | same sheet; the catalogue has one turbine only | same; 8.5% cheaper than SP316 (factor 0.915; source not documented, matches the onshore Swisher scaling; see section 6) | Feb 2026 |
 | `GNR_WT_WIND_OFF_Existing_RG1–3` | same | same | none (existing capacity, O&M only) | O&M only | – |
-| `GNR_WT_WIND_OFF_HUB_*` (hub-connected wind) | `OFFSHOREGRID_GDATA.inc` | `OFFSHOREGRID_AGKN.inc` (hub areas) | no sheet of its own; closest is `21 Offshore Wind AC Fixed` without the substation and export cable | Turbines and foundation; probably also the cable to the hub, since the cost rises with distance class | Apr 2022 (Juan) |
+| `GNR_WT_WIND_OFF_HUB_*` (hub-connected wind) | `OFFSHOREGRID_GDATA.inc` | `OFFSHOREGRID_AGKN.inc` (hub areas) | no sheet of its own; to be re-based on `21 Far shore Wind DC Fixed` without the substation and export cable (see [todo.md](todo.md)); compared below with both sheets | Turbines and foundation; probably also the cable to the hub, since the cost rises with distance class | Apr 2022 (Juan) |
 | `GNR_OFF_HUB_2GW` (hub platform) | `OFFSHOREGRID_GDATA.inc` | `OFFSHOREGRID_AGKN.inc` | the substation part of `21 Offshore Wind AC Fixed` (AC) or of `21 Far shore Wind DC Fixed` (DC) | Platform and electrical equipment (Koivisto et al. 2019b) | 2020 |
 | Hub export cable | `XINVCOST_BALTHUB` in `OFFSHOREGRID_XINVCOST.inc` | transmission investment between hub region and onshore region | the export-cable part of the same sheets | Cable per MW for each hub–shore line | 2022 |
 
 **DEA data sheets that nothing in the model uses:**
 - `21 Nearshore Wind AC`;
 - `21 Offshore Wind AC Floating`;
-- `21 Far shore Wind DC Fixed`;
+- `21 Far shore Wind DC Fixed` (the planned basis for the hub route);
 - `21 Far shore Wind DC Floating`.
 
 **Model technologies that exist but are not used:**
@@ -69,8 +69,8 @@ The `SP…-HH…` names follow the technology classes DTU computed for ENTSO-E's
 | Folders | `Existing` (the 2020 fleet), `Future_bottom_fixed`, `Future_floating` | Balmorel uses existing and bottom-fixed only; it has no floating technology |
 | Turbines | Specific power 316 and 370 W/m². Hub height: the text says 150 m, the names say `HH155` | DEA AC Fixed: 320 W/m² and 170 m for 2030 |
 | Resource grades | `RGA` = best 10% of locations by mean wind speed within each region; `RGB` = 10–50%; `RGC` = remaining 50%. In Balmorel these are presumably `RG1` / `RG2` / `RG3` (full-load hours fall in that order) | The 2026 paper describes 10% / 30% / 60%, citing an earlier method |
-| Bottom-fixed sites | Water depth up to 50 m, up to 100 km from shore, protected areas (IUCN Ia–VI) excluded; bathymetry from the Global Wind Atlas. Existing wind farms in the region are not considered | DEA AC Fixed: 30 m, 60 km. DEA DC Fixed (175 km) lies beyond this range |
-| Floating sites | Water depth up to 500 m, up to 300 km from shore | not used |
+| Bottom-fixed sites | Sea depth up to 50 m, up to 100 km from shore, protected areas (IUCN Ia–VI) excluded; bathymetry from the Global Wind Atlas. Existing wind farms in the region are not considered | DEA AC Fixed: 30 m, 60 km. DEA DC Fixed (175 km) lies beyond this range |
+| Floating sites | Sea depth up to 500 m, up to 300 km from shore | not used |
 | Losses | Wake losses included, with the smoothest storm-shutdown technology. In addition, 5% other losses and unavailability for future technologies, and 10% for existing ones | DEA: about 5% in total, of which 2% grid losses. Balmorel's `GDFOR` is empty, so availability is in the profiles |
 | Weather | ERA5 combined with the Global Wind Atlas, 1980–2021, hourly, timestamps in GMT; columns are Balmorel regions | – |
 | Costs | none | The cost factors in section 6 do not come from this dataset |
@@ -166,7 +166,7 @@ The DEA export cable (AC, 60 km) is 0.25 M€2012/MW for 2030, about 4.2 k€201
 
 ## 4. Findings
 
-1. **Radial offshore O&M follows the catalogue exactly. Investment follows it on average.** SP316 is 1–3% above the catalogue total and SP370 is 6–8% below. The rule that splits the two turbine types is not documented. The earlier statement "within 1–3%" holds for SP316 only.
+1. **Radial offshore O&M follows the catalogue exactly. Investment follows it on average.** SP316 is 1–3% above the catalogue total and SP370 is 6–8% below. The factor between the two turbine types (0.915) is not documented; it matches the onshore Swisher scaling, while WISDEM gives 0.87–0.89 for the turbine alone (section 6). The earlier statement "within 1–3%" holds for SP316 only.
 2. **Hub-connected wind does not follow the catalogue anywhere.**
    - Its turbine side costs 8–25% more than the catalogue's, and its learning curve is flatter.
    - Its O&M is 15–20% higher.
@@ -176,14 +176,14 @@ The DEA export cable (AC, 60 km) is 0.25 M€2012/MW for 2030, about 4.2 k€201
 3. **The hub data and the catalogue split their costs differently.** The catalogue prices only array cables, at 0.04 M€2020/MW. Hub-connected wind probably includes the cable from the wind farm to the hub, which grows with distance class by about 0.04 M€2012/MW per class. Confirming this needs the source workbook `Data.xlsm`.
 4. **Onshore costs are not taken from the current data sheet.**
    - Only `SP277-HH100` is close to the catalogue's generic turbine (within ±3% for vintages 2030–2040, −8% for 2050).
-   - The two `SP199` turbines carry premiums of 13–58% for the larger rotor and taller tower. The catalogue cannot support these premiums.
+   - The two `SP199` turbines carry premiums of 13–58% for the larger rotor and taller tower. The catalogue, with one generic turbine, cannot support these premiums; they come from WISDEM via Swisher et al. 2022 (section 6).
    - Onshore O&M matches the catalogue to 0.3%.
    - Theo's February 2026 update did not change onshore costs.
 5. **In vintage 2020 all onshore types cost the same, but from 2030 they differ by up to 53%.** So in simulation years 2020–2029, `SP199-HH150` (highest full-load hours) costs as much as the standard turbine. This does not affect the 2035/2045 scenario.
 6. **Existing turbines have higher O&M than new ones:** onshore +53% and offshore +15% against the catalogue. This may be intended because the fleet is older, but no source is given.
 7. **Unit sizes lag the catalogue.** Radial `RG1` is stuck at 15 MW, while `RG2–3` and hub-connected wind grow to 30 MW against the catalogue's 35 MW. This matters only where unit size enters the model, such as unit commitment.
 8. **Full-load hours come from different sources for the two routes.**
-   - Radial profiles come from the weather-year module for named turbines (SP316 or SP370, hub height 155 m).
+   - Radial profiles come from the 2025 DTU dataset for named turbines (SP316 or SP370, hub height 155 m), the same turbine in every vintage. The DEA turbine whose cost the model uses grows to a 210–220 m hub from 2040, so cost and yield describe different turbines (section 6).
    - Hub profiles come from the 2022 CorRES data, with an unnamed turbine and wake losses that depend on hub size.
    - Neither route's full-load hours change by vintage, while the catalogue expects a 6% rise from 2025 to 2050.
 

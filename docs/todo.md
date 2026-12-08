@@ -2,7 +2,7 @@
 
 ## Re-base hub-connected offshore wind costs on the DEA catalogue
 
-**Why.** Radial offshore wind follows the DEA catalogue, through Theo's update `ae1251e` (data sheet `21 Offshore Wind AC Fixed`). Hub-connected wind, the hub platform and the hub export cables still use Juan's 2022 data. A cost comparison between the two routes is therefore not like for like. The hub platform is 63–67% cheaper than the catalogue's substation, and the hub turbine side is 8–25% more expensive than the catalogue's. See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md) and [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md).
+**Why.** Radial offshore wind follows the DEA catalogue, through Theo's update `ae1251e` (data sheet `21 Offshore Wind AC Fixed`). Hub-connected wind, the hub platform and the hub export cables still use Juan's 2022 data. A cost comparison between the two routes is therefore not like for like. The hub platform is 63–67% cheaper than the catalogue's AC substation and 80–82% cheaper than its DC substation, and the hub turbine side is 5–25% more expensive than the catalogue's (AC or DC sheet). See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md) and [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md).
 
 **Source.** The same catalogue as radial offshore wind: DEA data sheet August 2026, €2020 × 0.944 → €2012. First confirm with Theo which catalogue release and conversion factor he used. Assume DC-connected hubs: data sheet `21 Far shore Wind DC Fixed` (175 km to shore, 40 m sea depth). Radial offshore wind stays on `21 Offshore Wind AC Fixed`.
 
@@ -40,11 +40,11 @@
   - **So:** 40 years has an old regulatory basis for cables and stations in general, but nothing specific to offshore. 30 years follows the offshore wind sheets.
 - [ ] **Vintage 2020:** use the same rule as radial offshore wind (vintage 2020 = vintage 2030), or DEA 2025. Make the same choice for both routes.
 - [ ] **Lifetime and unit size:** 30 years; unit size from the catalogue (20 / 30 / 35 MW).
-- [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind, and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
+- [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind (or follow the DEA turbine by vintage, see the radial question below, and use the same choice on both routes), and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
 - [ ] **Paperwork:** document the result in a new ADR that supersedes the cost part of ADR 0002, update [offshoregrid-naming.md](offshoregrid-naming.md), rerun `only2035_45_myopic_8x24`, and report how the hub advantage changes.
 
 **Inputs needed:**
-- Theo: catalogue release, conversion factor, and the rule behind the SP316 / SP370 split.
+- Theo: catalogue release, conversion factor, and the source of the SP316 / SP370 factor (see the question below).
 - Juan: `Data.xlsm`, to see what hub-connected wind includes (the cable to the hub?) and why sea-depth and distance steps were chosen.
 
 ## Other wind data questions (from the consistency check)

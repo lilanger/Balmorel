@@ -26,7 +26,7 @@ Data source: `balmorelcommunity/Balmorel_data`, branch `Balthub_data`. The offsh
 
 ### Radial offshore wind (used in the model)
 
-`GNR_WT-SP316-HH155_OFF_bottom_fixed_RG1_Y-2020`, defined in `GDATA_renewable.inc`. Introduced by the renewables update of August 2025 (`Balmorel_data` `6c0ddf0`, release `v20250829` with `VRE_update_doc.zip`). Its offshore investment costs were raised by ×1.30 for vintages 2030–2050 in February 2026 (`ae1251e`), and vintage 2020 was set equal to vintage 2030. That commit updated the costs to the Danish Energy Agency technology catalogue (data sheet `21 Offshore Wind AC Fixed`, financial data in €2020: AC with offshore substation, 60 km to shore, 30 m water depth). The catalogue's total investment includes the offshore substation (0.574 M€2020/MW in 2025–2030) and the export cable (0.265). The model's values are the catalogue totals converted to €2012: fixed and variable O&M are exactly 0.944 × the catalogue's. Investment is 1–3% above the catalogue for SP316 and 6–8% below it for SP370, probably a specific-power adjustment (see [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md)). So the radial cost includes grid connection, about 0.79 M€2012/MW for vintage 2030. Our local file matches `ae1251e`. The `Balthub_data` head (`db4af3a`) no longer contains this file.
+`GNR_WT-SP316-HH155_OFF_bottom_fixed_RG1_Y-2020`, defined in `GDATA_renewable.inc`. Introduced by the renewables update of August 2025 (`Balmorel_data` `6c0ddf0`, release `v20250829` with `VRE_update_doc.zip`). Its offshore investment costs were raised by ×1.30 for vintages 2030–2050 in February 2026 (`ae1251e`), and vintage 2020 was set equal to vintage 2030. That commit updated the costs to the Danish Energy Agency technology catalogue (data sheet `21 Offshore Wind AC Fixed`, financial data in €2020: AC with offshore substation, 60 km to shore, 30 m sea depth). The catalogue's total investment includes the offshore substation (0.574 M€2020/MW in 2025–2030) and the export cable (0.265). The model's values are the catalogue totals converted to €2012: fixed and variable O&M are exactly 0.944 × the catalogue's. Investment is 1–3% above the catalogue for SP316 and 6–8% below it for SP370. SP370 is a fixed factor of 0.915 on SP316, not documented; it matches the onshore Swisher et al. 2022 scaling (see [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md), section 6). So the radial cost includes grid connection, about 0.79 M€2012/MW for vintage 2030. Our local file matches `ae1251e`. The `Balthub_data` head (`db4af3a`) no longer contains this file.
 
 | Part | Meaning |
 |---|---|
@@ -115,10 +115,9 @@ So the paper's Table 1 was most likely carried over from the earlier papers (who
 - What `6-GW` stands for, and why every Baltic hub region uses it for `RG2`.
 - The reasons for the 2022 changes: sea depth premiums 0.13 / 0.11 / 0.11 / 0.10, distance steps 1.5× larger, and a flat −0.05 on all hub-connected wind. Expected from the source workbook `Data.xlsm`.
 - How to harmonise the hub platform with the catalogue. Cable costs sit in different places for the two routes. Radial offshore areas lie inside onshore regions (e.g. `DK1`), so the model has no transmission line, `XINVCOST` or `XCOST` for them, and their grid connection is inside `GDINVCOST0`. For hub-connected wind, the export cable is a transmission investment between the hub region and the onshore region (`XINVCOST_BALTHUB` in `OFFSHOREGRID_XINVCOST.inc`). Against the catalogue's own cost parts (M€2012/MW, vintage 2030):
+  - turbine side: hub-connected wind 1.58–1.69 vs catalogue 1.47 (AC Fixed) or 1.50 (DC Fixed);
+  - export cables: hub 0.16–0.26 vs catalogue ≈ 0.25 (60 km AC);
+  - platform: hub 0.18 vs the catalogue's AC substation ≈ 0.54 (three times as much) or DC substation 1.00 (five times, onshore converter included).
 
-- turbine side: hub-connected wind 1.58–1.69 vs catalogue 1.47;
-- export cables: hub 0.16–0.26 vs catalogue ≈ 0.25;
-- platform: hub 0.18 vs the catalogue's AC substation ≈ 0.54, three times as much.
-
-So the platform explains most of the gap between the routes (2.33 vs ≈ 1.92–2.02). See [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md). Re-basing the hub costs on the catalogue is on the [to-do list](todo.md).
+  So the platform explains most of the gap between the routes (2.33 vs ≈ 1.92–2.02). See [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md). Re-basing the hub costs on the DC sheet is on the [to-do list](todo.md).
 - What `L` means in the unused `*-OFF1_..._L-RG*` names.
