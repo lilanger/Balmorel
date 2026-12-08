@@ -31,6 +31,35 @@ Theo's February 2026 update (`Balmorel_data` `ae1251e`) may have used an earlier
 - `*-OFF1_WT_WIND_OFF_L-RG*`, the 2021–22 radial technologies in `OFFSHOREGRID_GDATA.inc`;
 - the onshore variants `SP277-HH150`, `SP335-HH100` and `SP335-HH150`. The August 2025 update deactivated them (slide 18 of `VRE_update_doc.pptx`), and they no longer appear in `GDATA_renewable.inc`.
 
+### The two DEA offshore reference wind farms
+
+Radial offshore wind uses `21 Offshore Wind AC Fixed`. Hub-connected wind is to be re-based on `21 Far shore Wind DC Fixed` (see [todo.md](todo.md)). Both sheets describe the same wind farm of 70 turbines, with the same turbine, outage and lifetime assumptions. Only the site and the grid connection differ.
+
+| Assumption | AC Fixed (radial) | DC Fixed (hubs) | Model today |
+|---|---|---|---|
+| **Sea depth** | 30 m | 40 m | Hub-connected wind: `SD-20M` or `SD-30M` (Baltic hubs `SD-20M` only). Radial: not specified |
+| **Distance to shore** | 60 km | 175 km | Hub-connected wind: per hub–shore line in `XINVCOST_BALTHUB` and `XLOSS` (lengths not stored). Radial: not specified; the areas lie inside onshore regions |
+| **Grid connection type** | AC | DC | Hubs: not specified (the losses grow with distance only, with no converter loss). Radial: AC, through the catalogue cost |
+| **Offshore substation** | yes | yes | Radial: in `GDINVCOST0`. Hubs: hub platform `GNR_OFF_HUB_2GW` |
+| **Specific power**, 2025 / 2030 / 2035 / 2040 / 2050 | 343 / 320 / 310 / 310 / 310 W/m² | same | Radial: `SP316` or `SP370`, all vintages. Hubs: not specified |
+| **Hub height** | 150 / 170 / 190 / 210 / 220 m | same | Radial: 155 m (`HH155`), all vintages. Hubs: not specified |
+| **Rotor diameter** | 236 / 280 / 320 / 350 / 380 m | same | follows from specific power and rating; not stored |
+| **Turbine rating** | 15 / 20 / 25 / 30 / 35 MW | same | `GDUCUNITSIZE` (radial `RG1` 15 MW; `RG2–3` and hubs 20 / 25 / 30 MW for vintages 2030 / 2040 / 2050) |
+| **Wind farm size** | 70 turbines: 1.05 / 1.4 / 1.75 / 2.1 / 2.45 GW | same | Hub platform 2 GW; Baltic hub sizes 2 / 4 / 6 GW |
+| **Specific area coverage** | 5 / 6 / 7 / 8 / 10 MW/km² | same | Potentials (`SUBTECHGROUPKPOT`, `OFFSHOREGRID_SUBTECHGROUPKPOT`) are in MW; no area density stored |
+| **Average full-load hours** | 4400 / 4550 / 4600 / 4650 / 4650 h | 4500 / 4650 / 4700 / 4750 / 4750 h | From weather data per area, constant over vintages (see section 3) |
+| **Forced outage** | 2% | same | `GDFOR` empty; in the profiles |
+| **Planned outage** | 0.5 weeks per year | same | `GDPLANMAINT` empty |
+| **Technical lifetime** | 30 years | same | 30 years (hub-connected wind vintage 2020: 27) |
+| **Construction time** | 3.5 years | same | not modelled |
+| **Grid losses** (note B) | about 2% of the 5% total loss | same | Radial: none (inside the onshore region). Hubs: `XLOSS`, e.g. DK_hub_1–DK2 0.2% |
+
+There are no 2020 values. The catalogue's new version starts in 2025.
+
+**What this means for the hubs:**
+- The DC sheet's wind farm sits deeper (40 m) and farther out (175 km) than the Baltic hubs' sea depth class (`SD-20M`). The foundation and export cable parts therefore need adjusting to the hubs' own depth and line lengths, not just copying.
+- The catalogue's wind farm grows from 1.05 to 2.45 GW. That is the same order as one 2 GW hub platform, so the cost per MW of the platform fits without scaling up to 4–6 GW. Larger hubs then rely on the economies-of-scale tables.
+
 ## 2. Vintage and catalogue year
 
 Vintages 2030, 2040 and 2050 use the catalogue years 2030, 2040 and 2050. Vintage 2020 differs by technology:
