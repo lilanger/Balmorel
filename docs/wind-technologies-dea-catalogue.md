@@ -60,6 +60,50 @@ There are no 2020 values. The catalogue's new version starts in 2025.
 - The DC sheet's wind farm sits deeper (40 m) and farther out (175 km) than the Baltic hubs' sea depth class (`SD-20M`). The foundation and export cable parts therefore need adjusting to the hubs' own depth and line lengths, not just copying.
 - The catalogue's wind farm grows from 1.05 to 2.45 GW. That is the same order as one 2 GW hub platform, so the cost per MW of the platform fits without scaling up to 4–6 GW. Larger hubs then rely on the economies-of-scale tables.
 
+### Where the radial offshore turbines and time series come from
+
+The `SP…-HH…` names follow the technology classes DTU computed for ENTSO-E's Pan-European Climate Database (PECD, 2021 update). The Balmorel time series for radial offshore wind are published as a DTU dataset: Nayak, Koivisto, Kanellas, *Time series of hourly resolution Offshore Wind generation for European Scale Energy system studies*, DTU Data, posted 20 Oct 2025, [doi:10.11583/DTU.29617955](https://doi.org/10.11583/DTU.29617955), CC BY 4.0. It is part of the collection [doi:10.11583/DTU.c.7964141](https://doi.org/10.11583/DTU.c.7964141).
+
+| Item | DTU dataset | Compared with |
+|---|---|---|
+| Folders | `Existing` (the 2020 fleet), `Future_bottom_fixed`, `Future_floating` | Balmorel uses existing and bottom-fixed only; it has no floating technology |
+| Turbines | Specific power 316 and 370 W/m². Hub height: the text says 150 m, the names say `HH155` | DEA AC Fixed: 320 W/m² and 170 m for 2030 |
+| Resource grades | `RGA` = best 10% of locations by mean wind speed within each region; `RGB` = 10–50%; `RGC` = remaining 50%. In Balmorel these are presumably `RG1` / `RG2` / `RG3` (full-load hours fall in that order) | The 2026 paper describes 10% / 30% / 60%, citing an earlier method |
+| Bottom-fixed sites | Water depth up to 50 m, up to 100 km from shore, protected areas (IUCN Ia–VI) excluded; bathymetry from the Global Wind Atlas. Existing wind farms in the region are not considered | DEA AC Fixed: 30 m, 60 km. DEA DC Fixed (175 km) lies beyond this range |
+| Floating sites | Water depth up to 500 m, up to 300 km from shore | not used |
+| Losses | Wake losses included, with the smoothest storm-shutdown technology. In addition, 5% other losses and unavailability for future technologies, and 10% for existing ones | DEA: about 5% in total, of which 2% grid losses. Balmorel's `GDFOR` is empty, so availability is in the profiles |
+| Weather | ERA5 combined with the Global Wind Atlas, 1980–2021, hourly, timestamps in GMT; columns are Balmorel regions | – |
+| Costs | none | The cost factors in section 6 do not come from this dataset |
+
+Related papers named on the dataset page: *Validation of European-scale simulated wind speed and wind generation time series* (method) and *Power fluctuations in high-installation-density offshore wind fleets* (wake losses and storm shutdown).
+
+Hub-connected wind does not use this dataset. Its profiles come from the 2022 CorRES data with hub-size-dependent wake losses (see section 4).
+
+**The earlier PECD 2021 data (2022).** Before the 2025 Balmorel datasets, DTU (Koivisto, Murcia Leon) published the series made for ENTSO-E's PECD 2021 update in the collection [doi:10.11583/DTU.c.5939581](https://doi.org/10.11583/DTU.c.5939581). It includes existing offshore wind ([doi:10.11583/DTU.19691002](https://doi.org/10.11583/DTU.19691002), posted 3 May 2022) and future technologies such as [SP316-HH155](https://data.dtu.dk/articles/dataset/Offshore_wind_generation_time_series_for_technology_SP316_HH155_PECD_2021_update_/19690606). ENTSO-E chose the future technologies together with DTU, and used the data in ERAA 2021, Winter Outlook 2021–22 and TYNDP 2022. Differences from the 2025 Balmorel datasets:
+
+- The columns are PECD regions with country aggregates (e.g. `UK00_OFF`), not Balmorel regions.
+- The weather years are 1982–2019, not 1980–2021.
+- Existing offshore wind has 5% other losses and unavailability, against 10% in the 2025 dataset.
+- The method papers are [Applied Energy 2021, 117794](https://doi.org/10.1016/j.apenergy.2021.117794) and, for wake losses and storm shutdown, [Wind Energy Science 6, 461 (2021)](https://doi.org/10.5194/wes-6-461-2021).
+
+This is the same team and the same period as Juan's 2022 hub data. Whether the 2022 hub series (`OFFSHOREGRID_WND_VAR_T`) were produced with the same PECD 2021 tools has not been checked.
+
+### Where the onshore turbines and time series come from
+
+Same authors, same date and same collection: *Time series of hourly resolution Onshore Wind generation for European Scale Energy system studies*, DTU Data, posted 20 Oct 2025, [doi:10.11583/DTU.29618153](https://doi.org/10.11583/DTU.29618153), CC BY 4.0.
+
+| Item | DTU dataset | Balmorel |
+|---|---|---|
+| Folders | `Existing` (the 2020 fleet) and `Future` | `ONS_Existing` and the investment technologies |
+| Turbines | Specific power 199, 277 and 335 W/m²; hub height 100, 150 and 200 m (9 combinations) | Only `SP199-HH100`, `SP199-HH150` and `SP277-HH100`. The August 2025 update deactivated `SP277-HH150`, `SP335-HH100` and `SP335-HH150`; no `HH200` was ever used |
+| Resource grades | `RGA` best 10%, `RGB` 10–50%, `RGC` remaining 50%, by mean wind speed within each region | `RG1` / `RG2` / `RG3` (presumed mapping, as offshore) |
+| Sites | All onshore land, excluding lakes and rivers, urban areas, military areas, land above 1500 m, and protected areas (IUCN Ia–VI). Existing wind farms are not considered | – |
+| Losses | Wake losses modelled, plus 5% other losses and unavailability | `GDFOR` empty; in the profiles |
+| Weather | ERA5 combined with the Global Wind Atlas, 1980–2021, hourly, GMT; columns are Balmorel regions | – |
+| Costs | none | – |
+
+Related papers named on the dataset page: *Validation of European-scale simulated wind speed and wind generation time series* (method) and *Competitiveness of a low specific power, low cut-out wind speed wind turbine in North and Central Europe towards 2050* (resource grades). The second paper's subject, low-specific-power turbines, matches the old `LWST100` and the `SP198/199` types. It is a candidate source for the turbine-type cost premiums in section 6; this has not been checked.
+
 ## 2. Vintage and catalogue year
 
 Vintages 2030, 2040 and 2050 use the catalogue years 2030, 2040 and 2050. Vintage 2020 differs by technology:

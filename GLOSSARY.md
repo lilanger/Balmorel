@@ -17,7 +17,7 @@ The band of distance between hub-connected wind turbines and their hub. Written 
 _Avoid_: step, close/far from hub
 
 **Resource grade**:
-A class of offshore wind sites with similar full-load hours. Written `RG1`/`RG2`/`RG3` in radial offshore wind names, where it does not mean distance.
+A share of the wind sites within a region, ranked by mean wind speed, from the best sites (`RG1`) to the poorest (`RG3`). Written `RG1`/`RG2`/`RG3` in radial offshore and onshore wind names, where it does not mean distance, and `RGA`/`RGB`/`RGC` in the DTU wind time series.
 _Avoid_: distance class (for radial offshore wind)
 
 **Sea depth class**:
