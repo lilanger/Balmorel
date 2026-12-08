@@ -26,6 +26,7 @@
   - Keep the year factors consistent with the catalogue years.
 - [ ] **Converter losses** (`OFFSHOREGRID_XLOSS.inc`): today the losses grow with distance only (DK_hub_1–DK2 0.2%, DK_hub_1–DK_hub_2 0.3%). For DC, add a fixed loss of about 1% per converter station. The catalogue assumes 2% grid losses in total. Decide whether hub-to-hub links form one DC grid (no extra converters, but DC circuit breakers) or point-to-point links (converters at both ends).
 - [ ] **Capacity steps:** align the hub platform size and the transmission capacity steps (`OFFSHOREGRID_XKN_ES.inc`, `OFFSHOREGRID_XINVCOST_ES.inc`) with standard DC link sizes (2 GW).
+- [ ] **Annuities for grid parts:** today radial offshore wind annualises its substation and export cable over 30 years (0.0578), while the hub platform and export cables use 40 years (0.0505). Use the same lifetime for grid parts on both routes, or document why not.
 - [ ] **Vintage 2020:** use the same rule as radial offshore wind (vintage 2020 = vintage 2030), or DEA 2025. Make the same choice for both routes.
 - [ ] **Lifetime and unit size:** 30 years; unit size from the catalogue (20 / 30 / 35 MW).
 - [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind, and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).

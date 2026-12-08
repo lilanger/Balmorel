@@ -114,6 +114,83 @@ The DEA export cable (AC, 60 km) is 0.25 M€2012/MW for 2030, about 4.2 k€201
    - Hub profiles come from the 2022 CorRES data, with an unnamed turbine and wake losses that depend on hub size.
    - Neither route's full-load hours change by vintage, while the catalogue expects a 6% rise from 2025 to 2050.
 
-## 5. Follow-ups
+## 5. DEA cost types → Balmorel parameters
+
+### General fields
+
+| DEA field | DEA unit | Balmorel parameter | Balmorel unit | Conversion | How the model uses it |
+|---|---|---|---|---|---|
+| Nominal investment (*total) | M€2020/MW | `GDATA(G,'GDINVCOST0')` | M€2012/MW | × 0.944 | × annuity `ANNUITYCG` per year, for new capacity only |
+| Technical lifetime | years | `GDLIFETIME` → `ANNUITYCG` | years | – | 4% discount rate: 30 years gives 0.0578, 27 years 0.0612, 40 years 0.0505 |
+| Fixed O&M (*total) | €2020/MW/yr | `GDOMFCOST0` | k€2012/MW/yr | × 0.944 / 1000 | Applies to all capacity, existing and new |
+| Variable O&M (*total) | €2020/MWh | `GDOMVCOST0` | €2012/MWh | × 0.944 | Per MWh generated |
+| Generating capacity for one unit | MW | `GDUCUNITSIZE` | MW | – | Only with unit commitment |
+| Average annual full-load hours | h | not taken from DEA: `WNDFLH` per area, with the hourly profile in `WND_VAR_T` / `OFFSHOREGRID_WND_VAR_T` | h | – | Weather-year module (radial, onshore) or CorRES 2022 (hubs) |
+| Forced and planned outage | % | `GDFOR`, `GDPLANMAINT` | – | – | Empty for all wind technologies; availability is in the profiles |
+| Hub height, rotor diameter, specific power | m, W/m² | Only in the technology name (`SP…-HH…`) | – | – | Choose the profile, not the cost |
+
+### Offshore investment parts, by route
+
+The model has no fixed O&M for transmission or for the hub platform (`GDOMFCOST0` = 0). The catalogue's fixed O&M covers the whole wind farm, including the substation and the export cable, so it belongs entirely in the wind technology's `GDOMFCOST0` on both routes.
+
+| DEA investment part | Radial offshore wind (`21 Offshore Wind AC Fixed`) | Hub route today (2022 data) | Hub route after re-basing (`21 Far shore Wind DC Fixed`, see [todo.md](todo.md)) |
+|---|---|---|---|
+| Project development | radial `GDINVCOST0` | hub-connected wind `GDINVCOST0` | hub-connected wind `GDINVCOST0` |
+| Turbines | radial `GDINVCOST0` | same | same |
+| Foundation | radial `GDINVCOST0` | same; sea depth class `SD-20M` / `SD-30M` adds ≈ 0.11 | same; derive the sea depth classes from the catalogue |
+| Array cables | radial `GDINVCOST0` | same; distance class adds ≈ 0.04 per step (probably the cable to the hub) | same; decide the distance-class step |
+| Offshore substation | radial `GDINVCOST0` | hub platform `GNR_OFF_HUB_2GW` `GDINVCOST0`, per MW of platform capacity, annuity over 40 years | same parameter, DC substation cost |
+| Export cables | radial `GDINVCOST0` | `XINVCOST_BALTHUB`, in **€2012/MW** (not M€) per hub–shore line, annuity `ANNUITYCX` over 40 years | same parameter, DC cost per km × line length |
+| Fixed O&M (total) | radial `GDOMFCOST0` | hub-connected wind `GDOMFCOST0` | hub-connected wind `GDOMFCOST0` |
+| Variable O&M (total) | radial `GDOMVCOST0` | hub-connected wind `GDOMVCOST0`; `XCOST` (0.0001 €/MWh) is only a tie-breaker | same |
+
+**Annuities differ between the routes.** The radial route annualises its substation and export cable with the wind farm's 30-year annuity (0.0578). The hub route annualises its platform and export cables over 40 years (0.0505). The same grid investment therefore costs the radial route about 14% more per year. Keep this in mind when re-basing, or give both routes the same lifetime for grid parts.
+
+### Onshore investment parts
+
+All six catalogue parts go into `GDINVCOST0` together: equipment, installation and development, decommissioning of existing turbines, grid connection (internal grid only), neighbour settlements, and land.
+
+## 6. Turbine-type premiums against the catalogue
+
+The catalogue has one onshore turbine and one turbine per offshore data sheet. The model has several turbine types per route. It prices each type as a **fixed factor on a reference type**, and that factor is the same in every vintage. The reference type then deviates from the catalogue by vintage.
+
+### Factor on the reference type (investment only; O&M is the same for all types)
+
+| Turbine type | Factor on reference | Origin |
+|---|---|---|
+| Onshore `SP277-HH100` | 1.000 (reference) | Juan, Nov 2020 (`20d0b65`), kept by Theo in Aug 2025 (`6c0ddf0`) |
+| Onshore `SP199-HH100` | 1.22 (2030–2050) | new in Aug 2025; source not documented |
+| Onshore `SP199-HH150` | 1.53 (2030–2050) | Juan, Nov 2020, as `SP198-HH150` (factor 1.528); kept in Aug 2025 |
+| All onshore types, vintage 2020 | 1.000 | set to DEA 2020 for all types in Aug 2025 |
+| Offshore radial `SP316-HH155` | 1.000 (reference) | Theo, Aug 2025; costs raised in Feb 2026 (`ae1251e`) |
+| Offshore radial `SP370-HH155` | 0.915 (all vintages) | Theo, Aug 2025; the factor was kept in Feb 2026 |
+| Hub-connected wind, distance class `RG2_6-GW` | ≈ 1.02 against `RG1` | Juan, Mar 2022 (`6651489`) |
+| Hub-connected wind, sea depth class `SD-30M` | + ≈ 0.11 M€2012/MW against `SD-20M` (an addition, not a factor) | Juan, Mar 2022 |
+
+The old Juan-era data had one more type, `LWST100` (low-wind turbine, factor 1.99 on `SP277-HH100`). It was removed in Aug 2025.
+
+### Factor against the catalogue (model ÷ DEA × 0.944)
+
+| Turbine type | DEA reference | 2020 | 2030 | 2040 | 2050 |
+|---|---|---|---|---|---|
+| Onshore `SP277-HH100` | `20 Onshore turbines`, total | 1.002 | 1.031 | 0.972 | 0.924 |
+| Onshore `SP199-HH100` | same | 1.002 | 1.258 | 1.189 | 1.127 |
+| Onshore `SP199-HH150` | same | 1.002 | 1.580 | 1.493 | 1.412 |
+| Radial `SP316-HH155` | `21 Offshore Wind AC Fixed`, total (2020: DEA 2025) | 0.888 | 1.032 | 1.018 | 1.007 |
+| Radial `SP370-HH155` | same | 0.813 | 0.944 | 0.934 | 0.921 |
+| Hub-connected wind `RG1 SD-30M` | AC Fixed, turbine side | 1.102 | 1.150 | 1.208 | 1.253 |
+| Hub-connected wind `RG1 SD-20M` | AC Fixed, turbine side | 1.032 | 1.076 | 1.125 | 1.172 |
+| Hub-connected wind `RG1 SD-30M` | DC Fixed, turbine side | – | 1.125 | 1.182 | 1.226 |
+| Hub-connected wind `RG1 SD-20M` | DC Fixed, turbine side | – | 1.053 | 1.101 | 1.147 |
+| Hub-connected wind `RG2_6-GW SD-20M` | DC Fixed, turbine side | – | 1.073 | 1.123 | 1.169 |
+
+DC Fixed turbine side: 1.50 / 1.32 / 1.24 M€2012/MW for 2030 / 2040 / 2050. It is higher than AC Fixed because the foundation is for 40 m instead of 30 m. The DC sheet has no 2025 or 2020 value for comparison here.
+
+**What the factors show:**
+- **Onshore:** the reference turbine follows the catalogue within −8% to +3%. The two `SP199` premiums come on top and have no catalogue basis. Theo carried Juan's 2020 factor (1.53) forward unchanged and added `SP199-HH100` at 1.22.
+- **Radial offshore:** `SP316` follows the catalogue within 0.7–3%. `SP370` keeps Theo's factor of 0.915 from August 2025.
+- **Hub-connected wind:** above the catalogue's turbine side, and increasingly so in later vintages (1.05–1.25). This is because the 2022 learning curve is flatter than the catalogue's. It is not a turbine-type premium.
+
+## 7. Follow-ups
 
 See [todo.md](todo.md).
