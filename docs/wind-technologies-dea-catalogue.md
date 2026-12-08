@@ -102,7 +102,7 @@ Same authors, same date and same collection: *Time series of hourly resolution O
 | Weather | ERA5 combined with the Global Wind Atlas, 1980–2021, hourly, GMT; columns are Balmorel regions | – |
 | Costs | none | – |
 
-Related papers named on the dataset page: *Validation of European-scale simulated wind speed and wind generation time series* (method) and *Competitiveness of a low specific power, low cut-out wind speed wind turbine in North and Central Europe towards 2050* (resource grades). The second paper's subject, low-specific-power turbines, matches the old `LWST100` and the `SP198/199` types. It is a candidate source for the turbine-type cost premiums in section 6; this has not been checked.
+Related papers named on the dataset page: *Validation of European-scale simulated wind speed and wind generation time series* (method) and *Competitiveness of a low specific power, low cut-out wind speed wind turbine in North and Central Europe towards 2050* (resource grades). The second paper (Swisher et al. 2022) is the source of the onshore turbine-type costs; see section 6.
 
 ## 2. Vintage and catalogue year
 
@@ -231,9 +231,9 @@ The catalogue has one onshore turbine and one turbine per offshore data sheet. T
 
 | Turbine type | Factor on reference | Origin |
 |---|---|---|
-| Onshore `SP277-HH100` | 1.000 (reference) | Juan, Nov 2020 (`20d0b65`), kept by Theo in Aug 2025 (`6c0ddf0`) |
-| Onshore `SP199-HH100` | 1.22 (2030–2050) | new in Aug 2025; source not documented |
-| Onshore `SP199-HH150` | 1.53 (2030–2050) | Juan, Nov 2020, as `SP198-HH150` (factor 1.528); kept in Aug 2025 |
+| Onshore `SP277-HH100` | 1.000 (reference) | Swisher et al. 2022, Table 5; in Balmorel since Juan's Nov 2020 data (`20d0b65`), kept by Theo in Aug 2025 (`6c0ddf0`) |
+| Onshore `SP199-HH100` | 1.22 (2030–2050) | Swisher et al. 2022, `SP198-HH100` (1.52 / 1.25 = 1.216); added in Aug 2025 |
+| Onshore `SP199-HH150` | 1.53 (2030–2050) | Swisher et al. 2022, `SP198-HH150` (1.91 / 1.25 = 1.528); in Balmorel since Nov 2020 |
 | All onshore types, vintage 2020 | 1.000 | set to DEA 2020 for all types in Aug 2025 |
 | Offshore radial `SP316-HH155` | 1.000 (reference) | Theo, Aug 2025; costs raised in Feb 2026 (`ae1251e`) |
 | Offshore radial `SP370-HH155` | 0.915 (all vintages) | Theo, Aug 2025; the factor was kept in Feb 2026 |
@@ -241,6 +241,46 @@ The catalogue has one onshore turbine and one turbine per offshore data sheet. T
 | Hub-connected wind, sea depth class `SD-30M` | + ≈ 0.11 M€2012/MW against `SD-20M` (an addition, not a factor) | Juan, Mar 2022 |
 
 The old Juan-era data had one more type, `LWST100` (low-wind turbine, factor 1.99 on `SP277-HH100`). It was removed in Aug 2025.
+
+### Where the onshore premiums come from: Swisher et al. 2022
+
+The onshore turbine-type costs come from P. Swisher, J. P. Murcia Leon, J. Gea-Bermúdez, M. Koivisto, H. A. Madsen, M. Münster, *Competitiveness of a low specific power, low cut-out wind speed wind turbine in North and Central Europe towards 2050*, Applied Energy 306 (2022) 118043, [doi:10.1016/j.apenergy.2021.118043](https://doi.org/10.1016/j.apenergy.2021.118043), section 3.1 and Table 5. Juan's November 2020 data match Table 5 to three decimals:
+
+| Turbine (Swisher, Table 4) | Rating, rotor, specific power, hub height | Table 5 CapEx, M€2012/MW (2025 / 2035 / 2045) | Juan's Nov 2020 GDATA (vintages 2020 / 2030 / 2040) |
+|---|---|---|---|
+| `SP335-HH100` | 3.60 MW, 117 m, 335 W/m², 100 m | 1.14 / 1.03 / 0.95 | – |
+| `SP335-HH150` | 3.60 MW, 117 m, 335 W/m², 150 m | 1.49 / 1.34 / 1.23 | – |
+| `SP277-HH100` | 3.45 MW, 126 m, 277 W/m², 100 m | 1.25 / 1.12 / 1.03 | 1.247 / 1.123 / 1.033 |
+| `SP277-HH150` | 3.45 MW, 126 m, 277 W/m², 150 m | 1.60 / 1.44 / 1.33 | – |
+| `SP198-HH100` | 3.15 MW, 142 m, 198 W/m², 100 m | 1.52 / 1.37 / 1.26 | – (Theo's `SP199-HH100` uses its factor) |
+| `SP198-HH150` | 3.15 MW, 142 m, 198 W/m², 150 m | 1.91 / 1.72 / 1.58 | 1.907 / 1.716 / 1.579 |
+| `LW-13` (low wind, 100 W/m², cut-out 13 m/s) | 3.4 MW, 208 m, 100 W/m², 127.5 m | 2.19–2.57 (sensitivity); 2.48 at +45% | `LWST100`: 2.479 / 2.231 / 2.052 (the +45% price point) |
+
+**Method (section 3.1):**
+- **Turbine cost:** NREL's WISDEM model (module `Turbine_CostsSE`) estimates each turbine's cost from hub height, rotor diameter and rating.
+- **Wind farm cost:** turbine CapEx ÷ 0.688, because turbines make up 68.8% of an onshore wind farm's CapEx (Stehly and Beiter, *2018 Cost of Wind Energy Review*).
+- **Scaling to DEA:** all values × 1.296, so that the turbine type closest to the DEA catalogue (2020 edition) matches it. WISDEM's default is the US market.
+- **Learning:** −10% from 2025 to 2035 and −8% from 2035 to 2045. Juan's vintage 2050 adds a further −6%.
+- **O&M:** the same for all types, from DEA. The fixed O&M of 13.72 / 12.35 / 11.36 k€/MW/yr is Juan's `GDOMFCOST0`.
+- **Unit size:** the turbine ratings 3.15 MW (SP198) and 3.45 MW (SP277) are the `GDUCUNITSIZE` values still in the model.
+- **Simulation years and vintages:** the paper's simulation years 2025 / 2035 / 2045 correspond to vintages 2020 / 2030 / 2040, as for the hub data.
+
+The "0.58 rule" found earlier (cost ∝ (hub height ÷ specific power)^0.58) is therefore not a rule anyone set. It is how WISDEM's component cost model behaves over this range of turbines, after the fixed 0.688 and 1.296 factors. Swisher's other turbines fit it within about 5%:
+
+| Ratio | Swisher | Rule |
+|---|---|---|
+| `SP335-HH100` ÷ `SP277-HH100` | 0.91 | 0.90 |
+| `SP277-HH150` ÷ `SP277-HH100` | 1.28 | 1.27 |
+| `SP335-HH150` ÷ `SP277-HH100` | 1.19 | 1.13 |
+
+So the rule is an approximation. For new turbine types, WISDEM itself, as the paper used it, is the better source.
+
+**Other details from the paper and its appendix:**
+- **Time series:** CorRES with WRF-downscaled ERA-Interim, 2009–2019, at 18,776 locations. These are older than the 2025 DTU datasets (ERA5 with the Global Wind Atlas, 1980–2021).
+- **Wake losses:** plant power curves from CFD wake modelling, with all plants at the same power density of 5.6 MW/km².
+- **Resource grades:** A = top 10% of locations by mean wind speed, B = 10–50%, C = bottom 50%. This is the same split as the 2025 datasets. The Energy 2026 paper's "10% / 30% / 60%" does not match either.
+
+**Offshore:** the paper covers onshore only. Where the radial offshore factor `SP370` / `SP316` = 0.915 comes from is still open. It fits the same exponent, so a WISDEM-type calculation is likely, but this has not been confirmed.
 
 ### Factor against the catalogue (model ÷ DEA × 0.944)
 
@@ -260,7 +300,7 @@ The old Juan-era data had one more type, `LWST100` (low-wind turbine, factor 1.9
 DC Fixed turbine side: 1.50 / 1.32 / 1.24 M€2012/MW for 2030 / 2040 / 2050. It is higher than AC Fixed because the foundation is for 40 m instead of 30 m. The DC sheet has no 2025 or 2020 value for comparison here.
 
 **What the factors show:**
-- **Onshore:** the reference turbine follows the catalogue within −8% to +3%. The two `SP199` premiums come on top and have no catalogue basis. Theo carried Juan's 2020 factor (1.53) forward unchanged and added `SP199-HH100` at 1.22.
+- **Onshore:** the reference turbine follows the catalogue within −8% to +3%. The two `SP199` premiums come on top. They have no basis in the DEA catalogue, but they do have one in WISDEM via Swisher et al. 2022. Theo carried that paper's factors forward (1.53 since 2020, 1.22 added in 2025).
 - **Radial offshore:** `SP316` follows the catalogue within 0.7–3%. `SP370` keeps Theo's factor of 0.915 from August 2025.
 - **Hub-connected wind:** above the catalogue's turbine side, and increasingly so in later vintages (1.05–1.25). This is because the 2022 learning curve is flatter than the catalogue's. It is not a turbine-type premium.
 

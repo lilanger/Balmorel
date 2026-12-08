@@ -49,11 +49,9 @@
 
 ## Other wind data questions (from the consistency check)
 
-- [ ] Ask Juan and Theo where the onshore turbine-type premiums come from.
-  - They date from Juan's onshore data of November 2020 (`20d0b65`, e.g. `SP198-HH150` +53% over `SP277-HH100`), and Theo kept them in August 2025 (`6c0ddf0`).
-  - The catalogue has no costs by specific power or hub height.
-  - The cost of the new `SP199-HH100` has no visible source.
-  - Also ask whether onshore costs should be updated to the current data sheet, as offshore costs were in `ae1251e`.
+- [x] Where the onshore turbine-type premiums come from: Swisher et al. 2022 (Applied Energy 306, 118043), Table 5, NREL WISDEM scaled to the DEA catalogue (× 1.296). Juan's Nov 2020 data match it exactly, and Theo's `SP199-HH100` factor (1.22) is its `SP198-HH100`. See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md), section 6.
+- [ ] Ask Theo where the radial offshore factor `SP370` / `SP316` = 0.915 comes from. The same WISDEM method is likely, but not confirmed.
+- [ ] Decide whether onshore costs should be re-based on the current DEA data sheet, as offshore costs were in `ae1251e`. The Swisher factors could be kept on top of the new reference turbine.
 - [ ] Onshore vintage 2020 costs the same for all three turbine types, although they differ by up to 53% from 2030. Check whether this is intended. It matters only for simulation years 2020–2029.
 - [ ] Find the source of the higher O&M for existing turbines (onshore +53%, offshore +15% against the catalogue).
 - [ ] Radial `RG1` unit size is fixed at 15 MW, while `RG2–3` grow to 30 MW. Check whether this matters anywhere (unit commitment).
