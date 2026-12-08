@@ -50,7 +50,8 @@
 ## Other wind data questions (from the consistency check)
 
 - [x] Where the onshore turbine-type premiums come from: Swisher et al. 2022 (Applied Energy 306, 118043), Table 5, NREL WISDEM scaled to the DEA catalogue (× 1.296). Juan's Nov 2020 data match it exactly, and Theo's `SP199-HH100` factor (1.22) is its `SP198-HH100`. See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md), section 6.
-- [ ] Ask Theo where the radial offshore factor `SP370` / `SP316` = 0.915 comes from. The same WISDEM method is likely, but not confirmed.
+- [ ] Ask Theo where the radial offshore factor `SP370` / `SP316` = 0.915 comes from. It matches the onshore rule ((316 / 370)^0.58 = 0.912). A WISDEM check gives 0.87–0.89 for the turbine alone, about 0.94 on total investment with a turbine share of 0.5 (see [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md), section 6).
+- [ ] Decide whether radial offshore turbine factors should follow the DEA turbine by vintage. The DEA turbine grows from 15 MW, SP343, HH150 (2025) to 35 MW, SP310, HH220 (2050), while the model keeps `SP316` / `SP370` at HH155 for every vintage. Options: a `SP370` factor by vintage, or price both types from the DEA turbine of each vintage with WISDEM. Also check the yield mismatch: DEA full-load hours assume the taller hub, the DTU profiles stay at 155 m.
 - [ ] Decide whether onshore costs should be re-based on the current DEA data sheet, as offshore costs were in `ae1251e`. The Swisher factors could be kept on top of the new reference turbine.
 - [ ] Onshore vintage 2020 costs the same for all three turbine types, although they differ by up to 53% from 2030. Check whether this is intended. It matters only for simulation years 2020–2029.
 - [ ] Find the source of the higher O&M for existing turbines (onshore +53%, offshore +15% against the catalogue).

@@ -280,7 +280,46 @@ So the rule is an approximation. For new turbine types, WISDEM itself, as the pa
 - **Wake losses:** plant power curves from CFD wake modelling, with all plants at the same power density of 5.6 MW/km².
 - **Resource grades:** A = top 10% of locations by mean wind speed, B = 10–50%, C = bottom 50%. This is the same split as the 2025 datasets. The Energy 2026 paper's "10% / 30% / 60%" does not match either.
 
-**Offshore:** the paper covers onshore only. Where the radial offshore factor `SP370` / `SP316` = 0.915 comes from is still open. It fits the same exponent, so a WISDEM-type calculation is likely, but this has not been confirmed.
+**Offshore:** the paper covers onshore only. Where the radial offshore factor `SP370` / `SP316` = 0.915 comes from is still open. It matches the onshore rule exactly ((316 / 370)^0.58 = 0.912). This suggests the onshore scaling was applied to the whole offshore investment, but this has not been confirmed.
+
+### WISDEM check of the radial offshore factor
+
+The cost model used by Swisher et al., NREL CSM 2015 in WISDEM (`wisdem.nrelcsm.nrel_csm_2015`), was run for the radial turbine types. Each type keeps its specific power and hub height of 155 m and takes the DEA turbine rating of each year. The rotor diameter follows from rating and specific power. Results are for turbine cost only, with steel blades and an 80 m/s tip speed / carbon blades and 90 m/s.
+
+**Onshore check first.** With default settings, the model reproduces Swisher's Table 5 ratios against `SP277-HH100` within about 5%:
+
+| Turbine | WISDEM | Swisher, Table 5 |
+|---|---|---|
+| `SP335-HH100` | 0.878 | 0.912 |
+| `SP277-HH150` | 1.261 | 1.28 |
+| `SP198-HH100` | 1.280 | 1.216 |
+| `SP198-HH150` | 1.566 | 1.528 |
+
+**Offshore, against the DEA turbine of each year:**
+
+| DEA year | DEA turbine | `SP316-HH155` ÷ DEA turbine | `SP370-HH155` ÷ DEA turbine | `SP370` ÷ `SP316` |
+|---|---|---|---|---|
+| 2025 | 15 MW, SP343, HH150 | 1.08 / 1.07 | 0.95 / 0.95 | 0.878 / 0.887 |
+| 2030 | 20 MW, SP320, HH170 | 1.00 / 0.99 | 0.87 / 0.87 | 0.871 / 0.880 |
+| 2035 | 25 MW, SP310, HH190 | 0.96 / 0.95 | 0.83 / 0.83 | 0.867 / 0.876 |
+| 2040 | 30 MW, SP310, HH210 | 0.95 / 0.94 | 0.82 / 0.82 | 0.865 / 0.873 |
+| 2050 | 35 MW, SP310, HH220 | 0.95 / 0.94 | 0.82 / 0.82 | 0.862 / 0.870 |
+
+A tower 15 m shorter (transition piece to hub instead of sea level to hub) changes the ratios by less than 0.005.
+
+**What the check shows:**
+- **The factor depends on the turbine, but only a little.** For the turbine alone, `SP370` ÷ `SP316` falls from about 0.88 to 0.87 as turbines grow, because the rotor's share of turbine cost rises (35–44%). A fixed factor is a fair simplification; its size is the bigger question.
+- **The model's 0.915 is a weaker discount than WISDEM's turbine-only 0.87–0.89.** On the whole investment, the ratio should sit even closer to 1, because foundations, installation and array cables scale with MW, not with rotor size: total ratio = 1 − s × (1 − turbine ratio), where s is the turbine's share of total investment. To give 0.915, s would have to be about 0.65–0.75. With s around 0.5 the ratio would be about 0.94.
+- **Matching `SP316-HH155` to the DEA total cost hides a turbine mismatch.** In 2025 the DEA turbine has a smaller rotor (SP343), so `SP316` should cost about 7% more for the turbine. From 2035 on, the DEA turbine has a 190–220 m tower, so `SP316-HH155` should cost about 5–6% less. With s ≈ 0.5, that is about +4% in 2025 and −3% from 2035 on the total. This is the same order as the 1–3% gap between `SP316` and the catalogue (section 3).
+- **The yield side matters more than the cost side.** DEA's full-load hours (4400 rising to 4650 h) belong to the growing turbine with a hub of up to 220 m. The model takes its yield from the DTU profiles at hub height 155 m for every vintage. From 2035 on, the model therefore pays about the DEA price for a taller turbine but gets the yield of a 155 m hub. Radial offshore is slightly pessimistic in later vintages, partly offset by the lower tower cost.
+
+**Limits:** NREL CSM 2015 was fitted to onshore turbines of about 1.5–5 MW. At 15–35 MW its ratios show direction and rough size. Its absolute costs are not usable: the cost per kW wrongly rises with rating.
+
+**Options if the factors should follow the catalogue (see [todo.md](todo.md)):**
+1. A factor for `SP370` by vintage: about 0.88 / 0.87 / 0.87 / 0.87 for 2030 / 2035 / 2040 / 2050 if applied to the turbine alone (s = 1), or about 0.93–0.94 on the total with s ≈ 0.5.
+2. Better: take the DEA turbine of each vintage as the reference and price both `SP316` and `SP370` from it with WISDEM, as Swisher et al. did onshore.
+
+Both should wait for Theo's answer on where the 0.915 comes from.
 
 ### Factor against the catalogue (model ÷ DEA × 0.944)
 
@@ -301,7 +340,7 @@ DC Fixed turbine side: 1.50 / 1.32 / 1.24 M€2012/MW for 2030 / 2040 / 2050. It
 
 **What the factors show:**
 - **Onshore:** the reference turbine follows the catalogue within −8% to +3%. The two `SP199` premiums come on top. They have no basis in the DEA catalogue, but they do have one in WISDEM via Swisher et al. 2022. Theo carried that paper's factors forward (1.53 since 2020, 1.22 added in 2025).
-- **Radial offshore:** `SP316` follows the catalogue within 0.7–3%. `SP370` keeps Theo's factor of 0.915 from August 2025.
+- **Radial offshore:** `SP316` follows the catalogue within 0.7–3%. `SP370` keeps Theo's factor of 0.915 from August 2025 (WISDEM gives 0.87–0.89 for the turbine alone; see above).
 - **Hub-connected wind:** above the catalogue's turbine side, and increasingly so in later vintages (1.05–1.25). This is because the 2022 learning curve is flatter than the catalogue's. It is not a turbine-type premium.
 
 ## 7. Follow-ups
