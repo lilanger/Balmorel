@@ -9,7 +9,8 @@
 **Steps:**
 
 - [ ] **Hub-connected wind investment** (`GNR_WT_WIND_OFF_HUB_*`, `GDINVCOST0`): use the DC sheet's project development + turbines + foundation + array cables.
-  - 2030 / 2040 / 2050: 1.50 / 1.32 / 1.24 M€2012/MW.
+  - DEA turbine side, 2030 / 2040 / 2050: 1.50 / 1.32 / 1.24 M€2012/MW.
+  - Scale it by **0.96** for the hub turbine type `SP340-HH150` (WISDEM: 0.93 × `SP316-HH155` for the turbine alone, turbine share 57–59%), the same factor in every vintage: 1.44 / 1.27 / 1.19 M€2012/MW. Apply the factor to the turbine side only, never to the substation or export cable.
   - For comparison, the AC sheet gives 1.47 / 1.30 / 1.22.
   - The DC sheet assumes 40 m sea depth. Decide how to derive `SD-20M` and `SD-30M`: compare the foundation cost of the AC sheet (30 m) and the DC sheet (40 m), or keep the 2022 sea-depth premium of about 0.11.
   - Decide how to derive the distance-class step (the cable to the hub): from the catalogue's array or export cable cost per km, or by keeping the 2022 step of about 0.04 per class.
@@ -40,7 +41,7 @@
   - **So:** 40 years has an old regulatory basis for cables and stations in general, but nothing specific to offshore. 30 years follows the offshore wind sheets.
 - [ ] **Vintage 2020:** use the same rule as radial offshore wind (vintage 2020 = vintage 2030), or DEA 2025. Make the same choice for both routes.
 - [ ] **Lifetime and unit size:** 30 years; unit size from the catalogue (20 / 30 / 35 MW).
-- [ ] **Turbine and profiles:** use the radial turbine (SP316-HH155) for hub-connected wind (or follow the DEA turbine by vintage, see the radial question below, and use the same choice on both routes), and regenerate hub full-load hours and time series with the 2 / 4 / 6 GW wake losses. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
+- [x] **Turbine and profiles:** decided to keep the hub turbine type `SP340-HH150` (18 MW, 7 MW/km², Energy 2026 paper, section 2.3) and its existing profiles, so the hub data stay consistent with the past runs. The cost follows through the 0.96 factor above. No regeneration of hub full-load hours and time series is needed for the re-basing. If they are regenerated later with another turbine, re-derive the factor. Keep potential, full-load hours and time series as one package (see the potentials discussion: Juan's 6 GW package vs Poly's 4 GW package).
 - [ ] **Paperwork:** document the result in a new ADR that supersedes the cost part of ADR 0002, update [offshoregrid-naming.md](offshoregrid-naming.md), rerun `only2035_45_myopic_8x24`, and report how the hub advantage changes.
 
 **Inputs needed:**

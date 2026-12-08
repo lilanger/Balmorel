@@ -41,12 +41,12 @@ Radial offshore wind uses `21 Offshore Wind AC Fixed`. Hub-connected wind is to 
 | **Distance to shore** | 60 km | 175 km | Hub-connected wind: per hub–shore line in `XINVCOST_BALTHUB` and `XLOSS` (lengths not stored). Radial: not specified; the areas lie inside onshore regions |
 | **Grid connection type** | AC | DC | Hubs: not specified (the losses grow with distance only, with no converter loss). Radial: AC, through the catalogue cost |
 | **Offshore substation** | yes | yes | Radial: in `GDINVCOST0`. Hubs: hub platform `GNR_OFF_HUB_2GW` |
-| **Specific power**, 2025 / 2030 / 2035 / 2040 / 2050 | 343 / 320 / 310 / 310 / 310 W/m² | same | Radial: `SP316` or `SP370`, all vintages. Hubs: not specified |
-| **Hub height** | 150 / 170 / 190 / 210 / 220 m | same | Radial: 155 m (`HH155`), all vintages. Hubs: not specified |
+| **Specific power**, 2025 / 2030 / 2035 / 2040 / 2050 | 343 / 320 / 310 / 310 / 310 W/m² | same | Radial: `SP316` or `SP370`, all vintages. Hubs: 340 W/m² (`SP340-HH150`, in the profiles; see below) |
+| **Hub height** | 150 / 170 / 190 / 210 / 220 m | same | Radial: 155 m (`HH155`), all vintages. Hubs: 150 m (in the profiles) |
 | **Rotor diameter** | 236 / 280 / 320 / 350 / 380 m | same | follows from specific power and rating; not stored |
-| **Turbine rating** | 15 / 20 / 25 / 30 / 35 MW | same | `GDUCUNITSIZE` (radial `RG1` 15 MW; `RG2–3` and hubs 20 / 25 / 30 MW for vintages 2030 / 2040 / 2050) |
+| **Turbine rating** | 15 / 20 / 25 / 30 / 35 MW | same | `GDUCUNITSIZE` (radial `RG1` 15 MW; `RG2–3` and hubs 20 / 25 / 30 MW for vintages 2030 / 2040 / 2050). Hub profiles: 18 MW |
 | **Wind farm size** | 70 turbines: 1.05 / 1.4 / 1.75 / 2.1 / 2.45 GW | same | Hub platform 2 GW; Baltic hub sizes 2 / 4 / 6 GW |
-| **Specific area coverage** | 5 / 6 / 7 / 8 / 10 MW/km² | same | Potentials (`SUBTECHGROUPKPOT`, `OFFSHOREGRID_SUBTECHGROUPKPOT`) are in MW; no area density stored |
+| **Specific area coverage** | 5 / 6 / 7 / 8 / 10 MW/km² | same | Potentials (`SUBTECHGROUPKPOT`, `OFFSHOREGRID_SUBTECHGROUPKPOT`) are in MW; no area density stored. Hub profiles and wake losses: 7 MW/km² |
 | **Average full-load hours** | 4400 / 4550 / 4600 / 4650 / 4650 h | 4500 / 4650 / 4700 / 4750 / 4750 h | From weather data per area, constant over vintages (see section 3) |
 | **Forced outage** | 2% | same | `GDFOR` empty; in the profiles |
 | **Planned outage** | 0.5 weeks per year | same | `GDPLANMAINT` empty |
@@ -78,6 +78,16 @@ The `SP…-HH…` names follow the technology classes DTU computed for ENTSO-E's
 Related papers named on the dataset page: *Validation of European-scale simulated wind speed and wind generation time series* (method) and *Power fluctuations in high-installation-density offshore wind fleets* (wake losses and storm shutdown).
 
 Hub-connected wind does not use this dataset. Its profiles come from the 2022 CorRES data with hub-size-dependent wake losses (see section 4).
+
+### The hub turbine
+
+The hub turbine type is stated in the Energy 2026 paper (Bramstoft et al., Energy 348 (2026) 140554, section 2.3):
+
+> "Installation density of 7 MW/km² is assumed for each hub, with 18 MW turbines of 340 W/m² specific power at a hub height of 150 m. The turbine type and hub height align approximately to the 2030 offshore wind technology assumptions in [44]."
+
+[44] is the DEA catalogue, 2021 edition. The wake modelling (PyWake microscale wakes plus an empirical mesoscale correction, storm shutdown as in Murcia Leon et al. 2021, 5% other losses) follows Koivisto et al. 2022 (IET Wind Integration Workshop, [doi:10.1049/icp.2022.2732](https://doi.org/10.1049/icp.2022.2732)). In our naming this is `SP340-HH150`: between the two radial types, and close to the current catalogue's 2025 turbine (SP343, 150 m, 15 MW). The profiles keep this turbine for all vintages. The hub technology names do not carry it.
+
+Decision: hub-connected wind keeps `SP340-HH150` and its profiles. When its costs are re-based on the DC sheet, the turbine side is scaled by 0.96 (section 6; [todo.md](todo.md)).
 
 **The earlier PECD 2021 data (2022).** Before the 2025 Balmorel datasets, DTU (Koivisto, Murcia Leon) published the series made for ENTSO-E's PECD 2021 update in the collection [doi:10.11583/DTU.c.5939581](https://doi.org/10.11583/DTU.c.5939581). It includes existing offshore wind ([doi:10.11583/DTU.19691002](https://doi.org/10.11583/DTU.19691002), posted 3 May 2022) and future technologies such as [SP316-HH155](https://data.dtu.dk/articles/dataset/Offshore_wind_generation_time_series_for_technology_SP316_HH155_PECD_2021_update_/19690606). ENTSO-E chose the future technologies together with DTU, and used the data in ERAA 2021, Winter Outlook 2021–22 and TYNDP 2022. Differences from the 2025 Balmorel datasets:
 
@@ -160,7 +170,7 @@ The DEA export cable (AC, 60 km) is 0.25 M€2012/MW for 2030, about 4.2 k€201
 | Unit size, hub-connected wind | 20 / 25 / 30 MW | 20 / 30 / 35 MW |
 | Unit size, onshore | 3.15 MW (SP199) and 3.45 MW (SP277), all vintages | 5 / 5.5 / 6 MW |
 | Turbine, radial offshore | specific power 316 or 370 W/m², hub height 155 m, all vintages | 2030: 320 W/m², 170 m; 2040: 310 W/m², 210 m |
-| Turbine, hub-connected wind | not specified | as above |
+| Turbine, hub-connected wind | `SP340-HH150`, 18 MW, 7 MW/km², all vintages (in the profiles; Energy 2026 paper, section 2.3) | as above |
 | Full-load hours, offshore | radial: DK1 SP316 RG1–RG3 5103 to 4401 h; DK2 4393 to 4338 h. Hub-connected wind: DK_hub_1 RG1 4390 h, RG2 3502 h (with 6 GW wake losses). Constant over vintages | 4550 (2030) rising to 4650 h (2050) |
 | Full-load hours, onshore | DK1 RG1: SP277-HH100 3902 h, SP199-HH150 5003 h | 3600 h (2030) |
 
@@ -184,7 +194,7 @@ The DEA export cable (AC, 60 km) is 0.25 M€2012/MW for 2030, about 4.2 k€201
 7. **Unit sizes lag the catalogue.** Radial `RG1` is stuck at 15 MW, while `RG2–3` and hub-connected wind grow to 30 MW against the catalogue's 35 MW. This matters only where unit size enters the model, such as unit commitment.
 8. **Full-load hours come from different sources for the two routes.**
    - Radial profiles come from the 2025 DTU dataset for named turbines (SP316 or SP370, hub height 155 m), the same turbine in every vintage. The DEA turbine whose cost the model uses grows to a 210–220 m hub from 2040, so cost and yield describe different turbines (section 6).
-   - Hub profiles come from the 2022 CorRES data, with an unnamed turbine and wake losses that depend on hub size.
+   - Hub profiles come from the 2022 CorRES data, for an 18 MW `SP340-HH150` turbine at 7 MW/km², with wake losses that depend on hub size.
    - Neither route's full-load hours change by vintage, while the catalogue expects a 6% rise from 2025 to 2050.
 
 ## 5. DEA cost types → Balmorel parameters
@@ -312,6 +322,8 @@ A tower 15 m shorter (transition piece to hub instead of sea level to hub) chang
 - **The model's 0.915 is a weaker discount than WISDEM's turbine-only 0.87–0.89.** On the whole investment, the ratio should sit even closer to 1, because foundations, installation and array cables scale with MW, not with rotor size: total ratio = 1 − s × (1 − turbine ratio), where s is the turbine's share of total investment. To give 0.915, s would have to be about 0.65–0.75. With s around 0.5 the ratio would be about 0.94.
 - **Matching `SP316-HH155` to the DEA total cost hides a turbine mismatch.** In 2025 the DEA turbine has a smaller rotor (SP343), so `SP316` should cost about 7% more for the turbine. From 2035 on, the DEA turbine has a 190–220 m tower, so `SP316-HH155` should cost about 5–6% less. With s ≈ 0.5, that is about +4% in 2025 and −3% from 2035 on the total. This is the same order as the 1–3% gap between `SP316` and the catalogue (section 3).
 - **The yield side matters more than the cost side.** DEA's full-load hours (4400 rising to 4650 h) belong to the growing turbine with a hub of up to 220 m. The model takes its yield from the DTU profiles at hub height 155 m for every vintage. From 2035 on, the model therefore pays about the DEA price for a taller turbine but gets the yield of a 155 m hub. Radial offshore is slightly pessimistic in later vintages, partly offset by the lower tower cost.
+
+**Hub-connected wind.** The hub turbine type is `SP340-HH150` (see below). At equal rating, WISDEM puts it at 0.93 × `SP316-HH155` for the turbine alone (0.930–0.936 for 2030–2050, steel or carbon blades). On the DC sheet's turbine side, where the turbine is 57–59%, that is a factor of **0.96** on the DEA turbine side, since the DEA 2030 turbine is close to `SP316-HH155` (0.99). The onshore 0.58 rule gives about 0.95 on the whole turbine, so the two agree roughly.
 
 **Limits:** NREL CSM 2015 was fitted to onshore turbines of about 1.5–5 MW. At 15–35 MW its ratios show direction and rough size. Its absolute costs are not usable: the cost per kW wrongly rises with rating.
 
