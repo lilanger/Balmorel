@@ -124,7 +124,7 @@ tb(s, 0.8, 4.4, 11.5, 1.2, ['Method, derived values and consistency check, for r
 # ---------------- 2 summary ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Hub costs now follow the same DEA catalogue as radial',
-      'Vintage 2030, M€2012 per MW. The hub route becomes more expensive mainly through the DC converters')
+      'Vintage 2030, M€2016 per MW (2022 values: M€2012). The hub route becomes more expensive mainly through the DC converters')
 stats = [('Hub platform', f'{plat_old[2030]:.2f} → {plat_new[2030]:.2f}', 'DC offshore converter incl. platform'),
          ('Hub line DK_hub_1–DK2', f"{dk['old']/1e6:.2f} → {dk['new']/1e6:.2f}", '72 km DC cable + onshore converter'),
          ('Hub-connected wind', f"{old[hw('RG1','SD-20M',2030)]['inv']:.2f} → {new[hw('RG1','SD-20M',2030)]['inv']:.2f}", 'RG1, 20 m sea depth'),
@@ -136,7 +136,7 @@ for i, (lab, val, note) in enumerate(stats):
     tb(s, x + 0.2, 2.55, 2.55, 0.7, val, size=28, color=NAVY, font=HEAD, bold=True)
     tb(s, x + 0.2, 3.4, 2.5, 0.9, note, size=13, color=MUTED)
 bullets(s, 0.6, 4.8, 12.1, 2.1, [
-    [('Same source, same rules as radial: ', {'bold': True}), ('DEA offshore wind DC sheet (Aug 2026) and DEA Energy Transport v0008, €2020 × 0.9439, vintage 2020 = 2030, lifetime 30 years.', {})],
+    [('Same source, same rules as radial: ', {'bold': True}), ('DEA offshore wind DC sheet (Aug 2026) and DEA Energy Transport v0008, €2020 × 0.9439 = €2016 (EU HICP 2016/2020, as the radial data), vintage 2020 = 2030, lifetime 30 years.', {})],
     [('Check passed: ', {'bold': True}), ('rebuilding the DEA DC reference wind farm from our model parts gives the DEA total within 0.1% (slide 9).', {})],
     [('For you to check: ', {'bold': True}), ('six assumptions, mostly on losses and the distance and depth steps (slide 12).', {})]], size=15)
 footer(s, 2)
@@ -144,7 +144,7 @@ footer(s, 2)
 # ---------------- 3 method map ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Each hub route part maps to one DEA value and parameter',
-      'DEA values in €2020, converted with × 0.9439 (the factor that reproduces the radial O&M exactly)')
+      'DEA €2020 × 0.9439 = €2016 (EU HICP; reproduces the radial O&M exactly). The 2022 data is €2012')
 rows = [['Route part', 'DEA source', 'Balmorel parameter', 'Rule'],
         ['Turbines, foundation, array cables, development', 'Offshore wind DC sheet', 'Hub-connected wind GDINVCOST0', 'turbine × 0.935, foundation to 20/30 m, + distance step'],
         ['O&M of the whole wind farm', 'DC sheet (identical to AC)', 'Hub-connected wind GDOMFCOST0, GDOMVCOST0', 'copied from radial'],
@@ -159,7 +159,7 @@ footer(s, 3)
 # ---------------- 4 hub-connected wind ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Hub wind: the DEA turbine side, adjusted to our hubs',
-      'RG1 at 20 m sea depth, M€2012 per MW')
+      'RG1 at 20 m sea depth, M€2016 per MW (2022 values: M€2012)')
 n1 = {v: new[hw('RG1', 'SD-20M', v)] for v in VS}
 rows = [['Step', '2030', '2040', '2050'],
         ['DEA DC turbine side (40 m)'] + [f3(n1[v]['side_dea']) for v in VS],
@@ -189,7 +189,7 @@ footer(s, 4)
 # ---------------- 5 platform and converters ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Platform and onshore converter split the DEA substation',
-      'M€2012 per MW. Together they equal the DC sheet’s substation (1.07 vs 1.06 M€2020/MW in 2030)')
+      'M€2016 per MW (2022 values: M€2012). Together they equal the DC sheet’s substation (1.07 vs 1.06 M€2020/MW in 2030)')
 rows = [['Vintage', '2020', '2030', '2040', '2050'],
         ['Hub platform, 2022'] + [f3(plat_old[v]) for v in (2020, 2030, 2040, 2050)],
         ['Hub platform, new (offshore converter + platform)'] + [f3(plat_new[v]) for v in (2020, 2030, 2040, 2050)],
@@ -205,7 +205,7 @@ ser = pl.series[0]
 for i, col in enumerate((GREY, AMBER, TEAL)):
     pt = ser.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = col
 ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.category_axis.reverse_order = True
-ch.has_title = True; ch.chart_title.text_frame.text = 'Vintage 2030, M€2012/MW'
+ch.has_title = True; ch.chart_title.text_frame.text = 'Vintage 2030, M€2016/MW (2022: M€2012)'
 ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(13)
 bullets(s, 7.6, 4.2, 5.1, 2.7, [
     [('Lifetime 40 → 30 years ', {'bold': True}), ('for the platform, as the substation in the DEA wind sheet and in radial (annuity 0.0505 → 0.0578).', {})],
@@ -249,7 +249,7 @@ footer(s, 6)
 # ---------------- 7 line costs ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'New hub line costs are about three times the 2022 values',
-      'Cost = (onshore converter, hub–shore only + 3.22 k€2020/MW/km × length) × 0.9439. Vintage 2030, M€2012 per MW')
+      'Cost = (onshore converter, hub–shore only + 3.22 k€2020/MW/km × length) × 0.9439. Vintage 2030, M€2016 per MW (2022 values: M€2012)')
 L = {(l['a'], l['b']): l for l in d['lines']}
 ex = [('DK_hub_1', 'DK2'), ('LV_hub_2', 'LV'), ('DE_hub_1', 'DK2'), ('EE_hub_1', 'EE'), ('SE_hub_3', 'SE4'), ('PL_hub_1', 'PL'),
       ('DK_w_OFF_2_Hub_DK_hub', 'DK1'), ('DE_hub_1', 'DK_hub_2'), ('FI_hub_1', 'SE_hub_2')]
@@ -290,7 +290,7 @@ footer(s, 8)
 # ---------------- 9 check DEA rebuild ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Check: our parts rebuild the DEA reference route exactly',
-      'DEA DC reference wind farm: 40 m sea depth, 175 km to shore, DEA turbine (factor 1). M€2012 per MW')
+      'DEA DC reference wind farm: 40 m sea depth, 175 km to shore, DEA turbine (factor 1). M€2016 per MW')
 DC = {2030: (0.16835206001619485, 0.9306086579232158, 0.44807083529636316, 0.04208801500404871),
       2040: (0.16385985933636796, 0.8081844092939825, 0.38912582669710266, 0.04096496483409199),
       2050: (0.16158975444542134, 0.7514723976741057, 0.36182004332456935, 0.040397438611355335)}
@@ -319,7 +319,7 @@ footer(s, 9)
 # ---------------- 10 consistency: investment ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Investment now follows the catalogue for all wind types',
-      'M€2012 per MW of wind, incl. grid connection to shore. Hub route: DK_hub_1 RG1 at 20 m, with platform and 72 km line')
+      'M€2016/MW of wind (2022: M€2012), incl. grid connection. Hub route: DK_hub_1 RG1, 20 m, platform, 72 km line')
 km = dk['km']
 hub_dea = {v: (sum(DC[v]) + P['CONV_OFF'][str(v)] + P['CONV_ON'][str(v)] + P['DC_CABLE'] * yearf(v) * km) * CUR for v in VS}
 rows = [['Technology', 'DEA reference', 'Model 2030', 'DEA 2030', 'Diff.', 'Model 2050', 'DEA 2050', 'Diff.']]
@@ -340,7 +340,7 @@ footer(s, 10)
 # ---------------- 11 consistency: cost per MWh ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Per MWh, hubs move from par with radial to 24% above',
-      'Annualised investment (4%, 30 years; lines 40 years) + O&M, per MWh delivered to shore. €2012 per MWh')
+      'Annualised investment (4%, 30 years; lines 40 years) + O&M, per MWh delivered to shore. €2016 per MWh (2022 values: €2012)')
 cd = CategoryChartData(); cd.categories = [str(v) for v in VS]
 for nm, key in (('Onshore SP277, DK1 RG1 (3,902 h)', 'onshore'), ('Radial SP316, DK1 RG1 (5,103 h)', 'radial316'),
                 ('Hub 2022 data, DK_hub_1 RG1 (4,390 h)', 'hub_old'), ('Hub new, DK_hub_1 RG1 (4,390 h)', 'hub_new')):

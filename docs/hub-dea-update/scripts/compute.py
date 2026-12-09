@@ -7,7 +7,8 @@ import csv, json, math, re, sys
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
 D = ROOT + '/base/data/_backup_pre_hub_DEA_20261208'   # always derive from the 2022 originals
-CUR = 0.9439  # EUR2020 -> EUR2012 (fit of radial O&M to DEA)
+CUR = 0.9439  # EUR2020 -> EUR2016: EU HICP 2016/2020, the factor of the radial DEA data (reproduces its O&M exactly).
+#               The model's other inputs are EUR2012 (OMONEY 1.022); the 2022 hub data is EUR2012.
 
 # ---------------- DEA inputs (EUR2020) ----------------
 # Offshore wind, data sheet Aug 2026, '21 Far shore Wind DC Fixed' (40 m, 175 km) and AC Fixed (30 m)
@@ -123,7 +124,7 @@ for src, tab in (('BALTHUB', xb), ('NorthSea', xm)):
         lo = xl.get((a, b), xl.get((b, a)))
         km = lo / CABLE_LOSS_2022
         hubshore = is_hub(a) != is_hub(b)
-        new2030 = (CONV_ON[2030] * hubshore + DC_CABLE * km) * CUR * 1e6   # EUR2012/MW
+        new2030 = (CONV_ON[2030] * hubshore + DC_CABLE * km) * CUR * 1e6   # EUR2016/MW
         lines.append(dict(src=src, a=a, b=b, km=km, kind='hub-shore' if hubshore else 'hub-hub',
                           old=v, new=new2030, loss_old=lo, loss_new=lo + CONV_LOSS * hubshore))
 
@@ -179,16 +180,16 @@ json.dump(dict(old=old, new=new, lines=lines, loss_new=[[a, b, v] for (a, b), v 
           open(OUT, 'w'), indent=1)
 
 # ---------------- console summary ----------------
-print('hub-connected wind, M EUR2012/MW (old -> new)')
+print('hub-connected wind, M EUR/MW (old 2022 EUR2012 -> new EUR2016)')
 for k in sorted(new):
     if 'WT_WIND' in k:
         print(f"  {k[20:]:28s} {old[k]['inv']:.3f} -> {new[k]['inv']:.3f}   O&M {old[k]['omf']:.2f}->{new[k]['omf']:.2f}  life {old[k]['life']:.0f}->30")
 for k in sorted(new):
     if 'OFF_HUB_2GW' in k:
         print(f"  {k:28s} {old[k]['inv']:.3f} -> {new[k]['inv']:.3f}  life {old[k]['life']:.0f}->30")
-print('reference DC route check (built vs DEA total, M EUR2012/MW):', {y: (round(r['built'], 3), round(r['dea'], 3)) for y, r in ref.items()})
+print('reference DC route check (built vs DEA total, M EUR2016/MW):', {y: (round(r['built'], 3), round(r['dea'], 3)) for y, r in ref.items()})
 hs = [l for l in lines if l['kind'] == 'hub-shore']; hh = [l for l in lines if l['kind'] == 'hub-hub']
 print(f"lines: {len(lines)} ({len(hs)} hub-shore, {len(hh)} hub-hub); new/old median hub-shore {sorted(l['new']/l['old'] for l in hs)[len(hs)//2]:.2f}, hub-hub {sorted(l['new']/l['old'] for l in hh)[len(hh)//2]:.2f}")
 print('DK_hub_1-DK2:', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in dk_line.items()})
-print('cost per MWh (EUR2012):', {v: {k: round(x, 1) for k, x in c.items() if not k.startswith('inv') and not k.startswith('hub_route')} for v, c in cons.items()})
+print('cost per MWh (new EUR2016, 2022 EUR2012):', {v: {k: round(x, 1) for k, x in c.items() if not k.startswith('inv') and not k.startswith('hub_route')} for v, c in cons.items()})
 print('route per MW of wind:', {v: (round(c['hub_route_old'], 3), round(c['hub_route_new'], 3)) for v, c in cons.items()})
