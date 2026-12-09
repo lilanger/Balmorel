@@ -38,13 +38,13 @@ This is the rule Kountouris et al. (2024) describe: *Nat Commun* 15:5517, Supple
 
 - **Investment (€/MW):** onshore km × EHB onshore-new + offshore km × EHB offshore-new.
 
-  | Year | Onshore new | Offshore new | Applied to model years |
-  |---|---|---|---|
-  | 2030 | 536.17 | 902.13 | 2017–2034 |
-  | 2035 | 399.63 | 676.45 | 2035–2039 |
-  | 2040 | 263.08 | 450.77 | 2040–2050 |
+  | Year | Onshore new, EHB (€2020) | Offshore new, EHB (€2020) | Onshore in model (€2012) | Offshore in model (€2012) | Applied to model years |
+  |---|---|---|---|---|---|
+  | 2030 | 536.17 | 902.13 | 495.42 | 833.57 | 2017–2034 |
+  | 2035 | 399.63 | 676.45 | 369.26 | 625.04 | 2035–2039 |
+  | 2040 | 263.08 | 450.77 | 243.09 | 416.51 | 2040–2050 |
 
-  Costs are in €/MW/km. The year ranges follow the year mapping Kountouris uses for his onshore tables.
+  Costs are in €/MW/km. The year ranges follow the year mapping Kountouris uses for his onshore tables. The cost columns of `h2_pipelines.csv` are in €2012.
 
   **Where the values come from.** The EHB April 2022 report (Table 2, medium scenario, new pipe) gives pipeline and compressor capex in M€/km and the capacity in GW. The cost per MW is the sum of the two capexes divided by the capacity. It reproduces Kountouris' values exactly:
 
@@ -58,7 +58,7 @@ This is the rule Kountouris et al. (2024) describe: *Nat Commun* 15:5517, Supple
 
   - **The fall over time is a pipe-size assumption, not a cost decline:** medium pipe in 2030, large pipe from 2040, the mean in between. A large pipe is cheaper per MW only because it carries more.
   - **Not used:** the small 20" pipe (1.2 GW, 1,250 €/MW/km plus 75 for compression) and repurposed pipe (5–10× cheaper per MW).
-  - **Price year:** the report gives none (see Open points).
+  - **Price year:** the report gives none. The values are read as €2020 and converted to €2012 (see the next section).
 - **Loss:** 0.0022 %/km × length.
 - **Length:** the great-circle distance between region centres (`base/auxils/plotting_tool/input/geo_files/coordinates_RRR.csv`). The existing `XH2LOSS` data already follows this distance: median ratio 1.000.
 - **Onshore/offshore split:** where the straight line crosses the onshore region polygons (`geo_files/geojson_files`). The polygons cover land only; points in the North Sea, Skagerrak, Kattegat, Baltic, Bothnian Sea and Gulf of Finland all fall outside them. For pairs of new pipe, this reproduces Kountouris' own split; for example DK1–UK gives 189 km onshore by geometry against 194 km in his data.
@@ -89,12 +89,12 @@ The network is Kountouris' pairs plus the corridors that cross no third region. 
 | LV–SE4 | Baltic matrix | 647 km | 50% |
 | FIN–SE2 | Baltic matrix | 489 km | 31% |
 | DE4-E–FIN | Baltic matrix | 1,323 km | 65% |
-- **New pipe only.** Hub and corridor pipelines are all costed as new pipe. Kountouris used the EHB values without currency conversion, and so does this change.
+- **New pipe only.** Hub and corridor pipelines are all costed as new pipe.
 
 Values per pair are in [h2_pipelines.csv](h2_pipelines.csv), including the old 2016 cost. Rebuild everything with `python scripts/build.py`. The script reads the backup copies and `Balmorel_data` (`origin/Balthub_data`), and writes to `scripts/out/`.
 
 **Effect:**
-- Hub pipelines now cost a median 2.1× the old 2030 value (400 €/MW/km at any year), falling to about the old level by 2040.
+- Hub pipelines now cost a median about 2× the old 2030 value (400 €/MW/km at any year), falling to about the old level by 2040.
 - Median hub pipeline: 415 km, 26% of it onshore (from the hub to the onshore region centre).
 - The restored corridors cost 1.4–2.5× their old 2030 value.
 
@@ -111,7 +111,7 @@ Values per pair are in [h2_pipelines.csv](h2_pipelines.csv), including the old 2
   - Total cost of a pipe of each size = old 2016 cost per MW (DEA 400 €2015/MW/km × length) × size × a scale factor of 4.0 / 1.75 / 1.0 / 0.5 / 0.5.
   - Example: BorWin–DolWin at 1,000 MW costs 17.8 M€ = 17,801 €/MW × 1,000.
   - The values are the same in every year.
-- **Where they don't match the new data:** they follow neither the EHB costs nor the new lengths. At 1,000 MW they are about 2.1× below the new 2030 hub costs and about equal from 2040.
+- **Where they don't match the new data:** they follow neither the EHB costs nor the new lengths. At 1,000 MW they are about 2× below the new 2030 hub costs and about equal from 2040.
 - **When they matter:** only with `ES_H2TRANS=yes`. It is off in `balopt.opt`, so they have no effect today. Re-base them, e.g. as the new cost × size × the same scale factors per year, before switching it on.
 - The file headers say so as well.
 
@@ -153,9 +153,28 @@ The mark-up is now derived from the learning-curve paper that the IEA report quo
 - **Backup:** `base/data/_backup_pre_h2_offshore_20261209/HYDROGEN_GDATA.inc`.
 - **The 2030 value (6,200 €/MW) is close to the paper's 4,280 €2016/MWe** and confirms the order of magnitude. Juan may still be asked how his figure was derived.
 
+## Currency: EHB costs read as €2020
+
+The model's money unit is €2012. Kountouris used the EHB costs without conversion, and none of the EHB reports states a price year. Their unit costs have not changed since the first report:
+
+| | July 2020 | April 2021 | April 2022 (used) |
+|---|---|---|---|
+| Pipe sizes | 48" only | 20" / 36" / 48" | 20" / 36" / 48", plus offshore |
+| New 48" pipe (M€/km, medium) | 2.75 | 2.8 | 2.8 |
+| New 36" pipe (M€/km) | – | 2.2 | 2.2 |
+| Compressor station (M€/MWe) | 3.4 | 3.4 | 3.4 |
+| Compression capex, 48" / 36" (M€/km) | from 190–330 MWe per 1,000 km | 0.62 / 0.32 | 0.62 / 0.32 |
+| Offshore pipe (M€/km) | – | – | 3.7 (36") / 4.8 (48"), about 1.7 × onshore |
+
+- The 2021 table is "adapted from the original European Hydrogen Backbone Report (2020)", and both later reports call their costs "consistent with" the earlier ones. Prices stayed flat through 8.4% inflation in 2022, so the 2020 cost basis was carried forward.
+- **Applied (Dec 2026):** the costs are read as €2020 and converted with 0.924 = 0.944 (EU HICP 2016/2020) ÷ 1.022 (2016/2012, as in `OMONEY.inc`). That makes every pipeline cost 7.6% lower. Mathias' pull request `pr/eur2016-prices` on Balmorel_data (Oct 2026) also reads the EHB costs as €2020.
+- **Where:** `SCALAR HYDROGEN_EHBCUR` in `base/data/HYDROGEN_XH2INVCOST.inc`. It scales Kountouris' year tables right after the year mapping, and it scales `HYDROGEN_EHBCOST`, from which the 8 corridors and the hub pipelines (`OFFSHOREGRID_XH2INVCOST.inc`) are costed.
+- **Not converted:** the economies-of-scale data. It is DEA-based (€2015), not EHB, and inactive.
+- **Check:** in the model's input data, all 1,083 pipeline costs for 2030 match: 894 from the EHB rule, and 189 of Kountouris' pairs at 0.924 × their previous value.
+
 ## Open points
 
-- **Currency.** EHB costs enter in their own price base (Kountouris did the same), while the model's money unit is €2012. This affects onshore and hub pipelines alike. The EHB April 2022 report (section "Unit cost assumptions", Table 1) gives costs in € without a price year. It only says that they are "consistent with those used in previous EHB reports". Kountouris' SI states €2016 for technology data, but not for the EHB costs. The price base is therefore still unknown.
+- **Currency.** Settled as €2020 (see below). Ioannis may still confirm which year he assumed.
 - **Hub pipelines run to the onshore region centre,** so they include an onshore stretch (median 26% of the length). The hub electricity lines are costed as offshore cable over their full length. Decide whether the two routes should treat the onshore stretch the same way.
 - **Economies-of-scale data** (hub and onshore) keeps the 2022 values; see above.
 - **The 8 restored corridors** are costed as new pipe along the straight line. Check with Ioannis whether any should count as repurposed pipe (EHB).
