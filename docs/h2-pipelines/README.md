@@ -118,13 +118,30 @@ The hub electrolyser (`GNR_ELYS_ELEC_AEC_Y-*_HUB`) is the onshore AEC plus a rev
   - The main report (p. 43) gives energy use and total water cost only, quoting Tractebel (2018) and Caldera et al. (2018).
   - 4,280 €/MWe is about 980 € per m³/day of plant capacity. One MWe of AEC needs about 4.4 m³ of water a day (about 20 kgH2/h × 9 l). That is the order of reverse-osmosis capital cost in Caldera et al.'s learning-curve work, so it was probably derived from there, but this is not confirmed.
   - Only Juan can say how it was derived.
-- **Capital cost in the data is 4× below the paper's figure:** +1,100 €/MW (+500 in Juan's data).
+- **The capital cost in the data was 4× below the paper's figure:** +1,100 €/MW (+500 in Juan's data).
 - **Both are negligible.** Even at 4,280 €/MWe, desalination adds 0.5% to the electrolyser cost (0.80 M€/MW in 2030) and about 0.005 €/kgH2.
-- **Suggestion:** use 0.0043 M€/MW for consistency with the cited source. This is not changed yet.
+
+### Applied: cost per vintage from Caldera & Breyer (2017)
+
+The mark-up is now derived from the learning-curve paper that the IEA report quotes: Caldera & Breyer (2017), *Water Resources Research* 53:10523, doi 10.1002/2017WR021402. It uses the reverse-osmosis capital cost in USD2015 per m³/day of capacity, in the case of 10% annual capacity growth (Table 4). The 20% case is about 15% lower in 2030.
+
+| Electrolyser vintage | Desalination cost, USD2015 per m³/day | Water per MWe (m³/day)¹ | **Mark-up, M€2015/MW**² | Hub `GDINVCOST0` (was) |
+|---|---|---|---|---|
+| 2020 | ≈1,960 (between 2015 and 2022) | 4.25 | **0.0075** | 1.0075 (1.0011) |
+| 2030 | 1,580 (text) | 4.36 | **0.0062** | 0.8062 (0.8011) |
+| 2040 | 1,282 | 4.58 | **0.0053** | 0.6553 (0.6511) |
+| 2050 | 1,025 | 4.81 | **0.0044** | 0.5044 (0.5011) |
+
+¹ Hydrogen output at each vintage's efficiency × 9 litres of water per kg (IEA).
+² At 0.90 €/USD (2015 average). No conversion to €2012 is applied; the difference is far below the uncertainty of the figure.
+
+- **Where it is set:** `base/data/HYDROGEN_GDATA.inc`, column `GDINVCOST0` of `GNR_ELYS_ELEC_AEC_Y-*_HUB`, as onshore AEC + mark-up, with a source comment above the rows. Efficiency and O&M are unchanged.
+- **Backup:** `base/data/_backup_pre_h2_offshore_20261209/HYDROGEN_GDATA.inc`.
+- **The 2030 value (6,200 €/MW) is close to the paper's 4,280 €2016/MWe** and confirms the order of magnitude. Juan may still be asked how his figure was derived.
 
 ## Open points
 
-- **Currency.** EHB costs enter in their own price base (Kountouris did the same), while the model's money unit is €2012. This affects onshore and hub pipelines alike.
+- **Currency.** EHB costs enter in their own price base (Kountouris did the same), while the model's money unit is €2012. This affects onshore and hub pipelines alike. The EHB April 2022 report (section "Unit cost assumptions", Table 1) gives costs in € without a price year. It only says that they are "consistent with those used in previous EHB reports". Kountouris' SI states €2016 for technology data, but not for the EHB costs. The price base is therefore still unknown.
 - **Hub pipelines run to the onshore region centre,** so they include an onshore stretch (median 26% of the length). The hub electricity lines are costed as offshore cable over their full length. Decide whether the two routes should treat the onshore stretch the same way.
 - **Economies-of-scale data** (hub and onshore) keeps the 2022 values; see above.
 - **The 8 restored corridors** are costed as new pipe along the straight line. Check with Ioannis whether any should count as repurposed pipe (EHB).

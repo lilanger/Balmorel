@@ -4,9 +4,9 @@
 
 See [h2-pipelines/README.md](h2-pipelines/README.md). Hub pipelines are restored and costed after Kountouris et al. (2024) (Dec 2026). Still open:
 
-- [ ] **Desalination cost** of hub electrolysers: the data has +1,100 €/MW, while Gea-Bermúdez et al. (2023) state 4,280 €2016/MWe. Their cited source (the IEA 2019 assumptions annex) has no desalination cost. Ask Juan where the 4,280 comes from, then set the value. The effect on results is negligible.
+- [x] **Desalination cost** of hub electrolysers: set from Caldera & Breyer (2017) to +0.0075 / 0.0062 / 0.0053 / 0.0044 M€/MW (vintages 2020–2050), replacing +1,100 €/MW (see docs/h2-pipelines/README.md). Optional: ask Juan how the 4,280 €2016/MWe in Gea-Bermúdez et al. (2023) was derived.
 - [ ] **Platform for hub electrolysers:** `QHUBSIZE` sizes the hub platform, now an HVDC converter platform at 0.71 M€/MW, for export *and* electrolyser power draw. An electrolyser does not need an HVDC converter. Decide whether it gets its own platform cost.
-- [ ] **Pipeline currency:** EHB €/MW/km enter without conversion to €2012, as in Kountouris' onshore data.
+- [ ] **Pipeline currency:** EHB €/MW/km enter without conversion to €2012, as in Kountouris' onshore data. The EHB 2022 report states no price year; ask Ioannis which one he assumed.
 - [ ] **Onshore stretch of hub links:** hub pipelines include the stretch from the coast to the onshore region centre; hub electricity lines are costed as offshore cable over their full length.
 - [ ] **Restored corridors:** 8 of 51 restored, costed as new pipe. The other 43 replicate pipelines through neighbouring regions and are left out (`h2-pipelines/h2_corridors_dropped.csv`). Check with Ioannis whether any of the 8 should count as repurposed pipe.
 - [ ] **Economies-of-scale data NOT updated:** `XH2INVCOST_ES` and `XH2KN_ES`, for hubs (`OFFSHOREGRID_*`) and onshore (`HYDROGEN_*`), still hold the 2022 values: DEA 400 €2015/MW/km × size × scale factor, the same in every year. They follow neither the EHB costs nor the new lengths. They are off today (`ES_H2TRANS`); re-base them before switching it on.
