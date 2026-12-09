@@ -30,7 +30,7 @@ for i, l in enumerate(L):
         for col, key in (('GDINVCOST0', 'inv'), ('GDOMFCOST0', 'omf'), ('GDOMVCOST0', 'omv'), ('GDLIFETIME', 'life')):
             l = put(l, col, v[key])
         L[i] = l; n += 1
-L.insert(1, TAG + ': hub-connected wind and hub platform rows re-based on DEA (offshore wind DC sheet Aug 2026, Energy Transport v0008), EUR2016 (EUR2020 x 0.9439, EU HICP, as the radial rows; the 2022 data and most other inputs are EUR2012).')
+L.insert(1, TAG + ': hub-connected wind and hub platform rows re-based on DEA (offshore wind DC sheet Aug 2026, Energy Transport v0008), EUR2012 (EUR2020 x 0.924 = 0.944 EU HICP 2016/2020 / 1.022 EU HICP 2016/2012; the radial rows get the same / 1.022 in GDATA_renewable.inc).')
 open(D + '/OFFSHOREGRID_GDATA.inc', 'w', newline='').write('\n'.join(L))
 print('GDATA rows changed:', n)
 
@@ -62,8 +62,8 @@ print('GINVCOST_ES entries scaled:', k)
 # ---- 4. XINVCOST: override block for all hub lines ----
 yf = "(1 - (1 - 1/1.2)*min(max(Y.VAL - 2030, 0), 20)/20)"
 out = ['', TAG,
-       '* Hub lines (Baltic and North Sea): cost = (DC onshore converter, hub-shore only + DC offshore cable x length) x 0.9439,',
-       '* DEA Energy Transport v0008 Tables 5 and 7 (2030: 0.32 MEUR/MW, 3.22 kEUR/MW/km, EUR2020); x 0.9439 gives EUR2016 (EU HICP), as the radial rows.',
+       '* Hub lines (Baltic and North Sea): cost = (DC onshore converter, hub-shore only + DC offshore cable x length) x 0.924,',
+       '* DEA Energy Transport v0008 Tables 5 and 7 (2030: 0.32 MEUR/MW, 3.22 kEUR/MW/km, EUR2020); x 0.924 gives EUR2012 (EU HICP 0.944 / 1.022), as the radial rows.',
        '* Length = 2022 loss / 0.00003 per km (the 2022 rule: 3 % per 1000 km). Year rule as DEA: flat to 2030, then linear to 1/1.2 in 2050.',
        '* Lines switched off above stay off ($ condition). Shore-to-shore lines are not changed.']
 seen = set()

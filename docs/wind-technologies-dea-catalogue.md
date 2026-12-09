@@ -128,7 +128,7 @@ The valid scenario `only2035_45_myopic_8x24` invests in vintages 2030 (simulatio
 
 ## 3. Consistency check
 
-All values are model vs DEA × 0.944, in €2012. Within each technology, every resource grade (radial and onshore) or distance class (hub-connected) has the same O&M. Hub-connected wind is shown for distance class RG1.
+All values are model vs DEA × 0.944, in the units of `GDATA_renewable.inc`. Note (Dec 2026): 0.944 is EU HICP 2016/2020, so these values are €2016. The model now divides them by 1.022 to €2012 (block after the table in `GDATA_renewable.inc`), and DEA is converted with 0.924. The ratios below are unchanged. Within each technology, every resource grade (radial and onshore) or distance class (hub-connected) has the same O&M. Hub-connected wind is shown for distance class RG1.
 
 ### Investment, M€2012/MW
 

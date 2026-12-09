@@ -7,8 +7,9 @@ import csv, json, math, re, sys
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
 D = ROOT + '/base/data/_backup_pre_hub_DEA_20261208'   # always derive from the 2022 originals
-CUR = 0.9439  # EUR2020 -> EUR2016: EU HICP 2016/2020, the factor of the radial DEA data (reproduces its O&M exactly).
-#               The model's other inputs are EUR2012 (OMONEY 1.022); the 2022 hub data is EUR2012.
+TO12 = 1 / 1.022    # EUR2016 -> EUR2012: EU HICP 2016/2012, as in OMONEY.inc (the model reads every input as EUR2012)
+CUR = 0.9439 * TO12  # EUR2020 -> EUR2012 (0.924): EU HICP 2016/2020 (Theo's factor for the radial data) / 2016/2012.
+#                      Theo's radial rows (GDATA_renewable.inc, EUR2016) get the same / 1.022 in that file.
 
 # ---------------- DEA inputs (EUR2020) ----------------
 # Offshore wind, data sheet Aug 2026, '21 Far shore Wind DC Fixed' (40 m, 175 km) and AC Fixed (30 m)
@@ -58,9 +59,10 @@ def gdata_rows(path):
 
 old = gdata_rows(D + '/OFFSHOREGRID_GDATA.inc')
 
-# radial reference rows (O&M copied exactly, same catalogue and conversion)
-RADIAL_OM = {2020: (47.080979, 4.708098), 2030: (32.093638, 3.256560), 2040: (28.317916, 2.822352),
-             2050: (26.430055, 2.624126)}
+# radial reference rows (O&M copied exactly, same catalogue and conversion): GDATA_renewable.inc values (EUR2016) / 1.022
+RADIAL_OM = {v: (f * TO12, o * TO12) for v, (f, o) in {
+    2020: (47.080979, 4.708098), 2030: (32.093638, 3.256560), 2040: (28.317916, 2.822352),
+    2050: (26.430055, 2.624126)}.items()}
 
 # ---------------- hub-connected wind ----------------
 def hub_wind(rg, sd, v):
@@ -124,7 +126,7 @@ for src, tab in (('BALTHUB', xb), ('NorthSea', xm)):
         lo = xl.get((a, b), xl.get((b, a)))
         km = lo / CABLE_LOSS_2022
         hubshore = is_hub(a) != is_hub(b)
-        new2030 = (CONV_ON[2030] * hubshore + DC_CABLE * km) * CUR * 1e6   # EUR2016/MW
+        new2030 = (CONV_ON[2030] * hubshore + DC_CABLE * km) * CUR * 1e6   # EUR2012/MW
         lines.append(dict(src=src, a=a, b=b, km=km, kind='hub-shore' if hubshore else 'hub-hub',
                           old=v, new=new2030, loss_old=lo, loss_new=lo + CONV_LOSS * hubshore))
 
@@ -156,7 +158,8 @@ cons = {}
 for v in (2030, 2040, 2050):
     y = VINT[v]
     on = {2030: (1.115929, 15.689895, 1.859872), 2040: (1.017751, 15.033300, 1.782040), 2050: (0.950532, 14.691214, 1.741489)}[v]
-    rad = {2030: 2.331508, 2040: 2.057768, 2050: 1.887861}[v]
+    on = tuple(x * TO12 for x in on)                        # GDATA_renewable.inc, EUR2016 -> EUR2012
+    rad = {2030: 2.331508, 2040: 2.057768, 2050: 1.887861}[v] * TO12
     rad370 = rad * 0.915
     o = old[f'GNR_WT_WIND_OFF_HUB_RG1_SD-20M_Y-{v}']; n = new[f'GNR_WT_WIND_OFF_HUB_RG1_SD-20M_Y-{v}']
     po = old[f'GNR_OFF_HUB_2GW_Y-{v}']['inv']; pn = new[f'GNR_OFF_HUB_2GW_Y-{v}']['inv']
@@ -167,7 +170,7 @@ for v in (2030, 2040, 2050):
         radial316=route(v, rad, *RADIAL_OM[v], 5103),
         hub_old=route(v, o['inv'], o['omf'], o['omv'], 4390, po, 40, lo_old, dk_line['loss_old']),
         hub_new=route(v, n['inv'], n['omf'], n['omv'], 4390, pn, 30, lo_new, dk_line['loss_new']),
-        inv_onshore=on[0], inv_onshore_dea=ONS_TOT[y] * 0.944, inv_radial=rad, inv_radial_dea=AC_TOT[y] * CUR,
+        inv_onshore=on[0], inv_onshore_dea=ONS_TOT[y] * CUR, inv_radial=rad, inv_radial_dea=AC_TOT[y] * CUR,
         inv_radial370=rad370,
         hub_route_old=o['inv'] + po + lo_old / 1e6, hub_route_new=n['inv'] + pn + lo_new / 1e6,
     )
@@ -180,16 +183,16 @@ json.dump(dict(old=old, new=new, lines=lines, loss_new=[[a, b, v] for (a, b), v 
           open(OUT, 'w'), indent=1)
 
 # ---------------- console summary ----------------
-print('hub-connected wind, M EUR/MW (old 2022 EUR2012 -> new EUR2016)')
+print('hub-connected wind, M EUR/MW (old 2022 -> new, EUR2012)')
 for k in sorted(new):
     if 'WT_WIND' in k:
         print(f"  {k[20:]:28s} {old[k]['inv']:.3f} -> {new[k]['inv']:.3f}   O&M {old[k]['omf']:.2f}->{new[k]['omf']:.2f}  life {old[k]['life']:.0f}->30")
 for k in sorted(new):
     if 'OFF_HUB_2GW' in k:
         print(f"  {k:28s} {old[k]['inv']:.3f} -> {new[k]['inv']:.3f}  life {old[k]['life']:.0f}->30")
-print('reference DC route check (built vs DEA total, M EUR2016/MW):', {y: (round(r['built'], 3), round(r['dea'], 3)) for y, r in ref.items()})
+print('reference DC route check (built vs DEA total, M EUR2012/MW):', {y: (round(r['built'], 3), round(r['dea'], 3)) for y, r in ref.items()})
 hs = [l for l in lines if l['kind'] == 'hub-shore']; hh = [l for l in lines if l['kind'] == 'hub-hub']
 print(f"lines: {len(lines)} ({len(hs)} hub-shore, {len(hh)} hub-hub); new/old median hub-shore {sorted(l['new']/l['old'] for l in hs)[len(hs)//2]:.2f}, hub-hub {sorted(l['new']/l['old'] for l in hh)[len(hh)//2]:.2f}")
 print('DK_hub_1-DK2:', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in dk_line.items()})
-print('cost per MWh (new EUR2016, 2022 EUR2012):', {v: {k: round(x, 1) for k, x in c.items() if not k.startswith('inv') and not k.startswith('hub_route')} for v, c in cons.items()})
+print('cost per MWh (EUR2012):', {v: {k: round(x, 1) for k, x in c.items() if not k.startswith('inv') and not k.startswith('hub_route')} for v, c in cons.items()})
 print('route per MW of wind:', {v: (round(c['hub_route_old'], 3), round(c['hub_route_new'], 3)) for v, c in cons.items()})
