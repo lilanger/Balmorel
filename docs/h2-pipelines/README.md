@@ -30,7 +30,7 @@ December 2026. This change moves the hub hydrogen pipelines into the offshoregri
 | `base/data/OFFSHOREGRID_XH2INVCOST_ES.inc`, `OFFSHOREGRID_XH2KN_ES.inc` | New: hub economies-of-scale entries, moved **unchanged, still 2022 values** (see below). |
 | `base/addons/_hooks/xh2additions.inc` | New hook. It is included at the end of `hydrogen/bb4/hydrogen_pardefine.inc` and calls `offshoregrid/bb4/offshoregrid_xh2additions.inc` when `OFFSHOREGRID=yes`. |
 
-`base/data` is not in git. The pre-change files are kept in `base/data/_backup_pre_h2_offshore_20261209/`.
+`base/data` is ignored by this repository; it is a checkout of Balmorel_data, branch `Balthub2`, where these changes are commit [e3afe01](https://github.com/lilanger/Balmorel_data/commit/e3afe01568138cdec2150a59a1d9b8eaff430318). The pre-change files are kept locally in `base/data/_backup_pre_h2_offshore_20261209/`.
 
 ## Cost and loss rule
 
