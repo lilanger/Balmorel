@@ -62,7 +62,7 @@ def title(slide, text, sub=None):
     if sub: tb(slide, 0.6, 1.08, W - 1.2, 0.45, sub, size=15, color=MUTED, name='Subtitle')
 
 def footer(slide, n):
-    tb(slide, 0.6, 7.05, 9, 0.3, 'Balthub hub data · DEA re-basing · review draft 8 Dec 2026', size=10, color=MUTED)
+    tb(slide, 0.6, 7.05, 9, 0.3, 'Balthub hub data · DEA re-basing · review draft 9 Dec 2026', size=10, color=MUTED)
     tb(slide, W - 1.6, 7.05, 1.0, 0.3, str(n), size=10, color=MUTED, align=PP_ALIGN.RIGHT)
 
 def card(slide, x, y, w, h, fill=CARD):
@@ -117,8 +117,8 @@ s = prs.slides.add_slide(BLANK)
 s.background.fill.solid(); s.background.fill.fore_color.rgb = NAVY
 tb(s, 0.8, 2.0, 11.5, 1.2, 'Hub data re-based on the DEA catalogue', size=44, color=WHITE, font=HEAD, bold=True)
 tb(s, 0.8, 3.2, 11.5, 0.6, 'Hub-connected wind, hub platform, hub lines and their losses in Balmorel Balthub', size=20, color=RGBColor(0xCF, 0xE3, 0xE8))
-tb(s, 0.8, 4.4, 11.5, 1.2, ['Method, derived values and consistency check, for review by Matti and Poly',
-                            '8 December 2026 · branch balthub2 · values applied locally in base/data (2022 originals backed up)'],
+tb(s, 0.8, 4.4, 11.5, 1.2, ['Method, derived values and consistency check, for review by Matti',
+                            '9 December 2026 · model: lilanger/Balmorel balthub2 · data: lilanger/Balmorel_data Balthub2'],
    size=15, color=RGBColor(0xCF, 0xE3, 0xE8))
 
 # ---------------- 2 summary ----------------
@@ -362,27 +362,27 @@ footer(s, 11)
 # ---------------- 12 review points ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'Six points to check before we run the scenario', 'Our proposal in brackets')
-pts = [('Matti', 'Hub losses', 'Profiles have 5% losses and the lines now add the onshore converter. Lower the hub profile losses by about 1 point? (accept for now)'),
-       ('Matti', 'Turbine factor', 'SP340-HH150 = 0.935 × SP316-HH155 for the turbine alone, from WISDEM. Plausible? (keep)'),
-       ('Matti', 'DC for near-shore hubs', 'DK_hub_1 (72 km) and LV_hub_2 (71 km) would be AC in practice and cheaper. Allow an AC option for short lines? (later)'),
-       ('Poly', 'Depth and distance steps', 'Depth from DEA 30 m vs 40 m, extrapolated to 20 m; steps of 11.7 km × DEA AC cable; 6-GW share kept. OK? (keep)'),
-       ('Poly', 'Line lifetime', 'Hub lines keep the model-wide 40 years; platform now 30. Radial grid parts are on 30 years, about 14% cheaper per year for hubs. (keep 40)'),
-       ('Poly', 'Files', 'Line economies-of-scale table (XINVCOST_ES_BALTHUB) not updated; it is off in the scenario. Update now? (later)')]
+pts = [('', 'Hub losses', 'Profiles have 5% losses and the lines now add the onshore converter. Lower the hub profile losses by about 1 point? (accept for now)'),
+       ('', 'Turbine factor', 'SP340-HH150 = 0.935 × SP316-HH155 for the turbine alone, from WISDEM. Plausible? (keep)'),
+       ('', 'DC for near-shore hubs', 'DK_hub_1 (72 km) and LV_hub_2 (71 km) would be AC in practice and cheaper. Allow an AC option for short lines? (later)'),
+       ('', 'Depth and distance steps', 'Depth from DEA 30 m vs 40 m, extrapolated to 20 m; steps of 11.7 km × DEA AC cable; 6-GW share kept. OK? (keep)'),
+       ('', 'Line lifetime', 'Hub lines keep the model-wide 40 years; platform now 30. Radial grid parts are on 30 years, about 14% cheaper per year for hubs. (keep 40)'),
+       ('', 'Files', 'Line economies-of-scale table (XINVCOST_ES_BALTHUB) not updated; it is off in the scenario. Update now? (later)')]
 for i, (who, head, txt) in enumerate(pts):
     col, row = i % 2, i // 2
     x = 0.6 + col * 6.15; y = 1.65 + row * 1.75
     card(s, x, y, 5.95, 1.6)
     circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.2), Inches(y + 0.25), Inches(0.5), Inches(0.5))
-    circ.fill.solid(); circ.fill.fore_color.rgb = TEAL if who == 'Matti' else AMBER; circ.line.fill.background()
+    circ.fill.solid(); circ.fill.fore_color.rgb = TEAL; circ.line.fill.background()
     tb(s, x + 0.2, y + 0.33, 0.5, 0.35, str(i + 1), size=16, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
-    tb(s, x + 0.85, y + 0.15, 4.95, 0.4, [[(head, {'bold': True, 'size': 16, 'color': NAVY}), (f'  ·  {who}', {'size': 13, 'color': MUTED})]])
+    tb(s, x + 0.85, y + 0.15, 4.95, 0.4, [[(head, {'bold': True, 'size': 16, 'color': NAVY})]])
     tb(s, x + 0.85, y + 0.55, 4.95, 1.0, txt, size=13, color=INK)
 footer(s, 12)
 
 # ---------------- 13 files ----------------
 s = prs.slides.add_slide(BLANK)
 title(s, 'What changed in base/data, and how to undo it',
-      'base/data is not in git. The 2022 files are in base/data/_backup_pre_hub_DEA_20261208')
+      'base/data = Balmorel_data branch Balthub2, commit 08111f6. 2022 files also in base/data/_backup_pre_hub_DEA_20261208')
 rows = [['File', 'Change'],
         ['OFFSHOREGRID_GDATA.inc', '32 rows: hub-connected wind and hub platform cost, O&M and lifetime'],
         ['OFFSHOREGRID_ANNUITYCG.inc', 'Annuity of the same 32 technologies: 30 years (0.0578)'],
@@ -393,7 +393,7 @@ table(s, 0.6, 1.75, 12.1, rows, colw=[3.6, 8.5], size=14, rowh=0.52)
 bullets(s, 0.6, 5.1, 12.1, 1.8, [
     [('Reproduce: ', {'bold': True}), ('docs/hub-dea-update/scripts: compute.py (derives every value from the backup and DEA), apply.py (writes base/data), build_deck.py (this deck).', {})],
     [('Values: ', {'bold': True}), ('docs/hub-dea-update/hub_wind.csv, hub_lines.csv. The model compiles with the new data (GAMS 53).', {})],
-    [('Undo: ', {'bold': True}), ('copy the five files back from the backup folder.', {})]], size=14)
+    [('Undo: ', {'bold': True}), ('revert data commit 08111f6, or copy the five files back from the backup folder.', {})]], size=14)
 footer(s, 13)
 
 prs.save(OUT)

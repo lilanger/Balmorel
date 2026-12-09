@@ -178,4 +178,4 @@ The model's money unit is €2012. Kountouris used the EHB costs without convers
 - **Hub pipelines run to the onshore region centre,** so they include an onshore stretch (median 26% of the length). The hub electricity lines are costed as offshore cable over their full length. Decide whether the two routes should treat the onshore stretch the same way.
 - **Economies-of-scale data** (hub and onshore) keeps the 2022 values; see above.
 - **The 8 restored corridors** are costed as new pipe along the straight line. Check with Ioannis whether any should count as repurposed pipe (EHB).
-- **The platform constraint** (`QHUBSIZE`) also sizes the platform for the electrolyser's power draw. Since the hub DEA update that costs 0.71 M€/MW (HVDC converter platform) instead of 0.18.
+- **The platform constraint** (`QHUBSIZE`) also sizes the platform for the electrolyser's power draw. Since the hub DEA update that costs 0.69 M€2012/MW in 2030 (HVDC converter platform) instead of 0.18.
