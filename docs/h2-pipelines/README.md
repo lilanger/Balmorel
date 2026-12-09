@@ -45,6 +45,20 @@ This is the rule Kountouris et al. (2024) describe: *Nat Commun* 15:5517, Supple
   | 2040 | 263.08 | 450.77 | 2040–2050 |
 
   Costs are in €/MW/km. The year ranges follow the year mapping Kountouris uses for his onshore tables.
+
+  **Where the values come from.** The EHB April 2022 report (Table 2, medium scenario, new pipe) gives pipeline and compressor capex in M€/km and the capacity in GW. The cost per MW is the sum of the two capexes divided by the capacity. It reproduces Kountouris' values exactly:
+
+  | EHB pipe, new | GW | Pipeline + compressor capex (M€/km) | €/MW/km | Used for |
+  |---|---|---|---|---|
+  | Medium 36", onshore | 4.7 | 2.2 + 0.32 | 536.17 | 2030 onshore |
+  | Medium 36", offshore | 4.7 | 3.7 + 0.54 | 902.13 | 2030 offshore |
+  | Large 48", onshore | 13 | 2.8 + 0.62 | 263.08 | 2040 onshore |
+  | Large 48", offshore | 13 | 4.8 + 1.06 | 450.77 | 2040 offshore |
+  | Mean of medium and large | | | 399.63 / 676.45 | 2035 onshore / offshore |
+
+  - **The fall over time is a pipe-size assumption, not a cost decline:** medium pipe in 2030, large pipe from 2040, the mean in between. A large pipe is cheaper per MW only because it carries more.
+  - **Not used:** the small 20" pipe (1.2 GW, 1,250 €/MW/km plus 75 for compression) and repurposed pipe (5–10× cheaper per MW).
+  - **Price year:** the report gives none (see Open points).
 - **Loss:** 0.0022 %/km × length.
 - **Length:** the great-circle distance between region centres (`base/auxils/plotting_tool/input/geo_files/coordinates_RRR.csv`). The existing `XH2LOSS` data already follows this distance: median ratio 1.000.
 - **Onshore/offshore split:** where the straight line crosses the onshore region polygons (`geo_files/geojson_files`). The polygons cover land only; points in the North Sea, Skagerrak, Kattegat, Baltic, Bothnian Sea and Gulf of Finland all fall outside them. For pairs of new pipe, this reproduces Kountouris' own split; for example DK1–UK gives 189 km onshore by geometry against 194 km in his data.
