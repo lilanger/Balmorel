@@ -73,4 +73,7 @@ $if not EXIST '../data/HYDROGEN_XH2INVCOST_ES.inc' $INCLUDE '../../base/data/HYD
 $if     EXIST '../data/HYDROGEN_XH2KN_ES.inc' $INCLUDE         '../data/HYDROGEN_XH2KN_ES.inc';
 $if not EXIST '../data/HYDROGEN_XH2KN_ES.inc' $INCLUDE '../../base/data/HYDROGEN_XH2KN_ES.inc';
 
+* Pipeline data of other add-ons (e.g. pipelines to offshore hubs)
+$include "../../base/addons/_hooks/xh2additions.inc";
+
 

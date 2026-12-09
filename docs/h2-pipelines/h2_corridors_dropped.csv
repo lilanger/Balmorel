@@ -1,0 +1,44 @@
+a,b,source,crosses_land_of,replicates_path
+DE4-E,EE,Balthub_data Baltic table,LV PL,DE4-E-PL-LT-LV-EE
+DE4-E,LT,Balthub_data Baltic table,PL RU,DE4-E-PL-LT
+DE4-E,LV,Balthub_data Baltic table,LT PL,DE4-E-PL-LT-LV
+DE4-E,SE1,Balthub_data Baltic table,SE2 SE3 SE4,DE4-E-SE4-SE3-SE2-SE1
+DE4-E,SE2,Balthub_data Baltic table,SE3 SE4,DE4-E-SE4-SE3-SE2
+DE4-E,SE3,Balthub_data Baltic table,SE4,DE4-E-SE4-SE3
+DE4-N,EE,Balthub_data Baltic table,DK2 SE4,DE4-N-SE4-EE
+DE4-N,FIN,Balthub_data Baltic table,DK2 SE3 SE4,DE4-N-DE4-E-FIN
+DE4-N,LT,Balthub_data Baltic table,DE4-E RU,DE4-N-SE4-LT
+DE4-N,LV,Balthub_data Baltic table,DK2,DE4-N-SE4-LV
+DE4-N,PL,Balthub_data Baltic table,DE4-E,DE4-N-DE4-E-PL
+DE4-N,SE1,Balthub_data Baltic table,DK1 SE2 SE3,DE4-N-DK1-SE3-SE2-SE1
+DE4-N,SE2,Balthub_data Baltic table,DK1 SE3,DE4-N-DK1-SE3-SE2
+DE4-N,SE3,Balthub_data Baltic table,DK1 DK2 SE4,DE4-N-DK1-SE3
+DE4-W,DK1,North Sea table,DE4-N,DE4-W-DE4-N-DK1
+DE4-W,UK,North Sea table,NL,DE4-W-NL-UK
+DK2,EE,Balthub_data Baltic table,SE4,DK2-SE4-EE
+DK2,FIN,Balthub_data Baltic table,SE3 SE4,DK2-DK1-SE3-FIN
+DK2,LT,Balthub_data Baltic table,SE4,DK2-PL-LT
+DK2,LV,Balthub_data Baltic table,SE4,DK2-SE4-LV
+DK2,SE1,Balthub_data Baltic table,SE2 SE3 SE4,DK2-DK1-SE3-SE2-SE1
+DK2,SE2,Balthub_data Baltic table,SE3 SE4,DK2-DK1-SE3-SE2
+DK2,SE3,Balthub_data Baltic table,SE4,DK2-DK1-SE3
+EE,LT,Balthub_data Baltic table,LV,EE-LV-LT
+EE,PL,Balthub_data Baltic table,LT LV RU,EE-LV-LT-PL
+EE,SE1,Balthub_data Baltic table,FIN SE2,EE-FIN-SE1
+EE,SE2,Balthub_data Baltic table,FIN,EE-FIN-SE2
+FIN,LT,Balthub_data Baltic table,EE LV,FIN-EE-LV-LT
+FIN,LV,Balthub_data Baltic table,EE,FIN-EE-LV
+FIN,PL,Balthub_data Baltic table,EE,FIN-EE-LV-LT-PL
+FIN,SE4,Balthub_data Baltic table,SE3,FIN-SE3-SE4
+LT,SE1,Balthub_data Baltic table,EE LV SE2,LT-LV-EE-FIN-SE1
+LT,SE2,Balthub_data Baltic table,LV,LT-LV-SE3-SE2
+LT,SE3,Balthub_data Baltic table,LV,LT-LV-SE3
+LV,PL,Balthub_data Baltic table,LT RU,LV-LT-PL
+LV,SE1,Balthub_data Baltic table,EE FIN SE2,LV-EE-FIN-SE1
+LV,SE2,Balthub_data Baltic table,EE,LV-SE3-SE2
+PL,SE1,Balthub_data Baltic table,SE2 SE3,PL-SE4-SE3-SE2-SE1
+PL,SE2,Balthub_data Baltic table,SE3,PL-SE4-SE3-SE2
+PL,SE3,Balthub_data Baltic table,SE4,PL-SE4-SE3
+SE1,SE3,Balthub_data Baltic table,SE2,SE1-SE2-SE3
+SE1,SE4,Balthub_data Baltic table,SE2 SE3,SE1-SE2-SE3-SE4
+SE2,SE4,Balthub_data Baltic table,SE3,SE2-SE3-SE4

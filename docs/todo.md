@@ -1,5 +1,16 @@
 # To-do
 
+## Hydrogen at the hubs
+
+See [h2-pipelines/README.md](h2-pipelines/README.md). Hub pipelines are restored and costed after Kountouris et al. (2024) (Dec 2026). Still open:
+
+- [ ] **Desalination cost** of hub electrolysers: the data has +1,100 €/MW, while Gea-Bermúdez et al. (2023) state 4,280 €2016/MWe. Their cited source (the IEA 2019 assumptions annex) has no desalination cost. Ask Juan where the 4,280 comes from, then set the value. The effect on results is negligible.
+- [ ] **Platform for hub electrolysers:** `QHUBSIZE` sizes the hub platform, now an HVDC converter platform at 0.71 M€/MW, for export *and* electrolyser power draw. An electrolyser does not need an HVDC converter. Decide whether it gets its own platform cost.
+- [ ] **Pipeline currency:** EHB €/MW/km enter without conversion to €2012, as in Kountouris' onshore data.
+- [ ] **Onshore stretch of hub links:** hub pipelines include the stretch from the coast to the onshore region centre; hub electricity lines are costed as offshore cable over their full length.
+- [ ] **Restored corridors:** 8 of 51 restored, costed as new pipe. The other 43 replicate pipelines through neighbouring regions and are left out (`h2-pipelines/h2_corridors_dropped.csv`). Check with Ioannis whether any of the 8 should count as repurposed pipe.
+- [ ] **Economies-of-scale data NOT updated:** `XH2INVCOST_ES` and `XH2KN_ES`, for hubs (`OFFSHOREGRID_*`) and onshore (`HYDROGEN_*`), still hold the 2022 values: DEA 400 €2015/MW/km × size × scale factor, the same in every year. They follow neither the EHB costs nor the new lengths. They are off today (`ES_H2TRANS`); re-base them before switching it on.
+
 ## Re-base hub-connected offshore wind costs on the DEA catalogue
 
 **Why.** Radial offshore wind follows the DEA catalogue, through Theo's update `ae1251e` (data sheet `21 Offshore Wind AC Fixed`). Hub-connected wind, the hub platform and the hub export cables still use Juan's 2022 data. A cost comparison between the two routes is therefore not like for like. The hub platform is 63–67% cheaper than the catalogue's AC substation and 80–82% cheaper than its DC substation, and the hub turbine side is 5–25% more expensive than the catalogue's (AC or DC sheet). See [wind-technologies-dea-catalogue.md](wind-technologies-dea-catalogue.md) and [ADR 0002](adr/0002-radial-and-hub-connected-costs-from-different-datasets.md).
