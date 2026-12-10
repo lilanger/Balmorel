@@ -339,10 +339,10 @@ footer(s, 10)
 
 # ---------------- 11 consistency: cost per MWh ----------------
 s = prs.slides.add_slide(BLANK)
-title(s, 'Per MWh, hubs move from par with radial to 24% above',
+title(s, 'Per MWh at the same site, hubs are now 8–10% above radial',
       'Annualised investment (4%, 30 years; lines 40 years) + O&M, per MWh delivered to shore. €2012 per MWh')
 cd = CategoryChartData(); cd.categories = [str(v) for v in VS]
-for nm, key in (('Onshore SP277, DK1 RG1 (3,902 h)', 'onshore'), ('Radial SP316, DK1 RG1 (5,103 h)', 'radial316'),
+for nm, key in (('Onshore SP277, DK1 RG1 (3,902 h)', 'onshore'), ('Radial SP316, DK2 RG1 (4,393 h)', 'radial316_dk2'),
                 ('Hub 2022 data, DK_hub_1 RG1 (4,390 h)', 'hub_old'), ('Hub new, DK_hub_1 RG1 (4,390 h)', 'hub_new')):
     cd.add_series(nm, [cons[v][key] for v in VS])
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.7), Inches(8.0), Inches(5.1), cd); ch = gf.chart
@@ -354,8 +354,10 @@ for ser, col in zip(pl.series, (GREY, TEAL, RGBColor(0xC9, 0xB8, 0x9A), AMBER)):
 ch.value_axis.has_major_gridlines = True; ch.value_axis.major_gridlines.format.line.color.rgb = LINE; ch.value_axis.tick_labels.font.size = Pt(11)
 card(s, 9.0, 1.7, 3.7, 5.1)
 bullets(s, 9.15, 1.85, 3.45, 4.9, [
-    [('Not like for like: ', {'bold': True}), ('DK_hub_1 has 14% fewer full-load hours than the best radial site in DK1. That alone adds about 16% per MWh, most of the 24% gap.', {})],
-    [('The rest is the DC grid: ', {'bold': True}), ('converters on a 72 km line cost more than the AC connection radial pays (about 7%).', {})],
+    [('Like for like: ', {'bold': True}), ('DK_hub_1 (4,390 h) against radial in DK2 (4,393 h), both in the Baltic.', {})],
+    [('The gap is the DC grid: ', {'bold': True}), ('offshore converter, platform and a 72 km line with onshore converter cost more than the AC connection in the radial cost.', {})],
+    [('Before, hubs were up to 8% cheaper ', {'bold': True}), ('than radial at the same site: the 2022 platform (0.18 M€/MW) was far below a DC converter platform.', {})],
+    [('Resource, not route: ', {'bold': True}), ('the best radial site in DK1 (North Sea, 5,103 h) is about 13% cheaper per MWh than DK2.', {})],
     [('Losses included: ', {'bold': True}), ('hub 1.2% on the line (2022: 0.2%).', {})]], size=14)
 footer(s, 11)
 

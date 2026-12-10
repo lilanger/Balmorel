@@ -167,7 +167,8 @@ for v in (2030, 2040, 2050):
     lo_new = dk_line['new'] * yearf(v)
     cons[v] = dict(
         onshore=route(v, on[0], on[1], on[2], 3902),
-        radial316=route(v, rad, *RADIAL_OM[v], 5103),
+        radial316=route(v, rad, *RADIAL_OM[v], 5103),          # DK1 RG1, best radial site (North Sea)
+        radial316_dk2=route(v, rad, *RADIAL_OM[v], 4393),      # DK2 RG1, Baltic: same resource as DK_hub_1 (4,390 h)
         hub_old=route(v, o['inv'], o['omf'], o['omv'], 4390, po, 40, lo_old, dk_line['loss_old']),
         hub_new=route(v, n['inv'], n['omf'], n['omv'], 4390, pn, 30, lo_new, dk_line['loss_new']),
         inv_onshore=on[0], inv_onshore_dea=ONS_TOT[y] * CUR, inv_radial=rad, inv_radial_dea=AC_TOT[y] * CUR,
